@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chirag Sharma | AI Researcher &amp; Software Engineer</title>
+<meta name="description" content="Chirag Sharma: CS master's student at NJIT (4.0 GPA) and IEEE-published AI researcher building LLM systems, AI security research, and production software.">
+<meta property="og:title" content="Chirag Sharma | AI Researcher & Software Engineer">
+<meta property="og:description" content="LLM systems, RAG security research, and production software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  // apply saved / system theme before paint
+  (function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();
+</script>
+<style>
+:root{
+  --bg:#fbfbfa; --surface:#ffffff; --line:#e7e7e4; --line2:#d6d6d2;
+  --text:#18181b; --text2:#3f3f46; --muted:#71717a;
+  --accent:#2557d6; --accent-soft:rgba(37,87,214,.08); --ok:#15803d; --ok-soft:rgba(21,128,61,.09);
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px -6px rgba(0,0,0,.08);
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+[data-theme=dark]{
+  --bg:#0e0f11; --surface:#16171a; --line:#26272b; --line2:#34353a;
+  --text:#ededef; --text2:#c4c4c9; --muted:#8b8b93;
+  --accent:#7aa2ff; --accent-soft:rgba(122,162,255,.1); --ok:#4ade80; --ok-soft:rgba(74,222,128,.1);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px -6px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--accent);width:0;z-index:60}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+nav.scrolled{border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{font-weight:600;font-size:15px;letter-spacing:-.01em}
+.logo span{color:var(--muted);font-weight:400}
+.links{display:flex;gap:4px;font-size:14px}
+.links a{color:var(--muted);padding:6px 10px;border-radius:6px;transition:color .15s,background .15s}
+.links a:hover{color:var(--text)}
+.links a.active{color:var(--text);background:var(--accent-soft)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.iconbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);border-radius:8px;color:var(--text2);cursor:pointer;transition:border-color .15s}
+.iconbtn:hover{border-color:var(--line2)}
+.iconbtn svg{width:16px;height:16px}
+.sun{display:none}[data-theme=dark] .sun{display:block}[data-theme=dark] .moon{display:none}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:8px;font-weight:500;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s,transform .15s}
+.btn:hover{border-color:var(--line2);transform:translateY(-1px)}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn.primary:hover{opacity:.9}
+.btn.sm{padding:6px 12px;font-size:13px}
+
+/* hero */
+header{padding:88px 0 56px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);border:1px solid var(--line);background:var(--surface);padding:5px 12px;border-radius:999px;margin-bottom:28px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+h1{font-size:clamp(38px,6vw,58px);line-height:1.08;letter-spacing:-.035em;font-weight:700}
+h1 .name{color:var(--accent)}
+.role{font-family:var(--mono);font-size:15px;color:var(--muted);margin:20px 0 16px;min-height:1.6em}
+.role .typed{color:var(--text)}
+.role .caret{display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{max-width:640px;font-size:17.5px;color:var(--text2);margin-bottom:30px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.stat{padding:22px 20px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted);line-height:1.45;display:block;margin-top:2px}
+
+/* sections */
+section{padding:88px 0 0}
+.head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.eyebrow{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+h2{font-size:clamp(26px,3.4vw,32px);letter-spacing:-.025em;line-height:1.2;font-weight:700}
+.sub{color:var(--muted);max-width:620px;margin:8px 0 32px}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.card:hover{border-color:var(--line2);box-shadow:var(--shadow)}
+
+/* research */
+.research{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rcard{padding:22px;display:flex;flex-direction:column}
+.when{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.rcard h3{font-size:16.5px;margin:10px 0 2px;letter-spacing:-.01em;line-height:1.35}
+.org{font-size:13.5px;color:var(--accent);margin-bottom:10px}
+.rcard p{font-size:14.5px;color:var(--text2);flex:1}
+.big{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);line-height:1.1}
+.big small{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:6px;letter-spacing:0;line-height:1.45}
+.status{display:inline-block;font-size:11px;font-weight:500;padding:1px 8px;border-radius:999px;background:var(--ok-soft);color:var(--ok);margin-left:6px;font-family:Inter,sans-serif}
+.rlinks{margin-top:12px;font-size:13.5px;display:flex;gap:14px}
+.rlinks a{color:var(--accent);font-weight:500}
+.rlinks a:hover{text-decoration:underline}
+
+/* projects */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text2);cursor:pointer;font-family:inherit;transition:all .15s}
+.chip:hover{border-color:var(--line2);color:var(--text)}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip .n{opacity:.55;margin-left:4px;font-size:12px}
+.search{position:relative}
+.search input{font:inherit;font-size:13.5px;padding:7px 12px 7px 32px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:210px;transition:border-color .15s}
+.search input:focus{outline:none;border-color:var(--accent)}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.pcard{padding:22px;display:flex;flex-direction:column;cursor:pointer;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.pcard:hover{transform:translateY(-2px)}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.icon{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-size:18px;background:var(--bg);border:1px solid var(--line)}
+.plinks{display:flex;gap:4px}
+.plinks a{color:var(--muted);padding:5px;border-radius:6px;display:grid;transition:color .15s,background .15s}
+.plinks a:hover{color:var(--text);background:var(--bg)}
+.plinks svg{width:17px;height:17px}
+.feat-badge{font-size:11px;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.pcard h3{font-size:16.5px;letter-spacing:-.01em;margin-bottom:6px}
+.pcard p{font-size:14.5px;color:var(--text2);flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.metric{font-family:var(--mono);font-size:12.5px;color:var(--text);margin:14px 0 12px}
+.metric::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;color:var(--text2);background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:6px}
+.more{text-align:center;margin-top:22px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0;font-size:14.5px}
+
+/* modal */
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);max-width:560px;width:calc(100% - 32px);padding:28px;box-shadow:0 20px 60px -10px rgba(0,0,0,.3);margin:auto}
+dialog::backdrop{background:rgba(10,10,12,.45);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .2s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+dialog h3{font-size:20px;letter-spacing:-.02em;margin:12px 0 8px}
+dialog p{color:var(--text2);font-size:15px}
+dialog .close{position:absolute;top:16px;right:16px}
+dialog .cta{margin-top:20px}
+
+/* experience */
+.timeline{border-left:1px solid var(--line);margin-left:6px}
+.titem{position:relative;padding:0 0 30px 28px}
+.titem:last-child{padding-bottom:0}
+.titem::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--surface);border:2px solid var(--line2);transition:border-color .2s,background .2s}
+.titem:hover::before{border-color:var(--accent);background:var(--accent)}
+.trow{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.titem h3{font-size:16.5px;letter-spacing:-.01em}
+.titem .org{margin:1px 0 6px}
+.titem p{color:var(--text2);font-size:14.5px;max-width:720px}
+
+/* hackathons */
+.hack{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+
+/* pub + edu */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{padding:24px}
+.box h3{font-size:16.5px;margin:10px 0 6px;letter-spacing:-.01em;line-height:1.4}
+.muted{color:var(--muted);font-size:14px}
+.edu{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.edu:first-of-type{padding-top:10px}
+.edu:last-child{border:0;padding-bottom:0}
+.edu b{display:block;font-weight:600;font-size:15px}
+.gpa{font-family:var(--mono);font-size:13px;white-space:nowrap;color:var(--text)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skill{padding:20px}
+.skill h4{font-size:13px;font-weight:600;margin-bottom:12px;color:var(--text)}
+.skill .tags span{font-size:12.5px;padding:3px 9px;cursor:default;transition:border-color .15s,color .15s}
+.skill .tags span:hover{border-color:var(--accent);color:var(--accent)}
+.focus{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;font-size:14px;color:var(--muted)}
+.focus span::before{content:"✦";margin-right:8px;color:var(--accent);font-size:11px}
+
+/* contact */
+#contact{padding-bottom:24px}
+.contact{text-align:center;padding:56px 24px}
+.contact h2{font-size:clamp(28px,4vw,38px);margin-top:8px}
+.contact .sub{margin:10px auto 0}
+.contact .cta{justify-content:center;margin-top:26px}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:36px 0 44px}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--text);color:var(--bg);font-size:13.5px;padding:9px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:all .25s;z-index:100}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.totop{position:fixed;right:22px;bottom:22px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.totop.show{opacity:1;pointer-events:auto}
+
+/* ---------- bamboo-forest background ---------- */
+:root{
+  --grove:#5f9b4c; --grove-o:.2;
+  --haze1:rgba(255,206,120,.20); --haze2:rgba(127,176,105,.16);
+  --paw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='%23365e2b' fill-opacity='.045'%3E%3Cg transform='translate(30 30) rotate(-18 20 20)'%3E%3Cellipse cx='20' cy='26' rx='10' ry='8'/%3E%3Ccircle cx='9' cy='13' r='4'/%3E%3Ccircle cx='17' cy='8' r='4'/%3E%3Ccircle cx='26' cy='9' r='4'/%3E%3Ccircle cx='32' cy='16' r='3.8'/%3E%3C/g%3E%3Cg transform='translate(140 130) rotate(22 20 20)'%3E%3Cellipse cx='20' cy='26' rx='10' ry='8'/%3E%3Ccircle cx='9' cy='13' r='4'/%3E%3Ccircle cx='17' cy='8' r='4'/%3E%3Ccircle cx='26' cy='9' r='4'/%3E%3Ccircle cx='32' cy='16' r='3.8'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+[data-theme=dark]{
+  --grove:#5f9e6d; --grove-o:.17;
+  --haze1:rgba(200,212,255,.08); --haze2:rgba(60,130,80,.17);
+  --paw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='%23ffffff' fill-opacity='.03'%3E%3Cg transform='translate(30 30) rotate(-18 20 20)'%3E%3Cellipse cx='20' cy='26' rx='10' ry='8'/%3E%3Ccircle cx='9' cy='13' r='4'/%3E%3Ccircle cx='17' cy='8' r='4'/%3E%3Ccircle cx='26' cy='9' r='4'/%3E%3Ccircle cx='32' cy='16' r='3.8'/%3E%3C/g%3E%3Cg transform='translate(140 130) rotate(22 20 20)'%3E%3Cellipse cx='20' cy='26' rx='10' ry='8'/%3E%3Ccircle cx='9' cy='13' r='4'/%3E%3Ccircle cx='17' cy='8' r='4'/%3E%3Ccircle cx='26' cy='9' r='4'/%3E%3Ccircle cx='32' cy='16' r='3.8'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.scene{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background-image:var(--paw);background-size:220px 220px}
+.scene .haze{position:absolute;inset:0;background:radial-gradient(900px 520px at 92% -8%,var(--haze1),transparent 65%),radial-gradient(900px 420px at 0% 105%,var(--haze2),transparent 70%),radial-gradient(700px 380px at 100% 105%,var(--haze2),transparent 70%)}
+.scene .sun,.scene .moon{position:absolute;top:92px;right:6%;width:66px;height:66px;border-radius:50%}
+.scene .sun{background:radial-gradient(circle,rgba(255,210,120,.55),rgba(255,210,120,0) 70%);width:160px;height:160px;top:40px;right:calc(6% - 47px)}
+.scene .moon{display:none;background:radial-gradient(circle at 36% 34%,#fbf7e4,#d8d2b3 70%);opacity:.5;box-shadow:0 0 70px 14px rgba(250,245,220,.10)}
+[data-theme=dark] .scene .moon{display:block}[data-theme=dark] .scene .sun{display:none}
+.scene .grove{position:absolute;bottom:0;width:230px;height:100%;color:var(--grove);opacity:var(--grove-o)}
+.scene .grove.l{left:-24px}.scene .grove.r{right:-24px;transform:scaleX(-1)}
+.scene .grove svg{transform-origin:50% 100%;animation:sway 9s ease-in-out infinite alternate}
+.scene .grove.r svg{animation-duration:11s}
+@keyframes sway{from{transform:skewX(-1.2deg)}to{transform:skewX(1.2deg)}}
+.scene .ground{position:absolute;left:0;right:0;bottom:0;height:30px;color:var(--grove);opacity:calc(var(--grove-o) * 2)}
+.scene .leaf{position:absolute;top:-30px;width:16px;height:16px;color:var(--grove);opacity:calc(var(--grove-o) * 2.6);animation:fall linear infinite}
+.scene .leaf svg{width:100%;height:100%;display:block;animation:flutter 2.6s ease-in-out infinite alternate}
+@keyframes fall{to{transform:translate(var(--dx),calc(100vh + 60px)) rotate(var(--rot))}}
+@keyframes flutter{from{transform:translateX(-14px) rotate(-25deg)}to{transform:translateX(14px) rotate(25deg)}}
+.scene .fly{display:none;position:absolute;width:4px;height:4px;border-radius:50%;background:#e4fbb0;box-shadow:0 0 10px 3px rgba(214,246,150,.55);opacity:0;animation:fly ease-in-out infinite}
+[data-theme=dark] .scene .fly{display:block}
+@keyframes fly{0%,100%{opacity:0;transform:translate(0,0)}50%{opacity:.85;transform:translate(var(--fx),var(--fy))}}
+
+/* ---------- panda mascot ---------- */
+.panda{--pw:96px;position:fixed;left:0;bottom:0;width:var(--pw);height:var(--pw);z-index:45;cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent}
+.panda.off{display:none}
+.panda .inner{width:100%;height:100%;transform:rotate(var(--lean,0deg));transition:transform .3s}
+.panda svg{width:100%;height:100%;overflow:visible;display:block}
+.panda svg g{transform-box:fill-box;transform-origin:center}
+.panda .shadow{fill:rgba(0,0,0,.13)}
+[data-theme=dark] .panda .shadow{fill:rgba(0,0,0,.45)}.panda .armL{transform-origin:70% 15%}.panda .armR{transform-origin:30% 15%}
+.panda .eyes-closed,.panda .eyes-happy,.panda .zzz,.panda .held,.panda .munch{display:none}
+.panda .blush{opacity:.35;transition:opacity .3s}
+.panda.walking .legL{animation:step .34s ease-in-out infinite}
+.panda.walking .legR{animation:step .34s ease-in-out infinite .17s}
+.panda.walking .bodyg{animation:bob .34s ease-in-out infinite}
+@keyframes step{50%{transform:translateY(-4px)}}
+@keyframes bob{50%{transform:translateY(-1.5px)}}
+.panda.happy .eyes-open{display:none}.panda.happy .eyes-happy{display:block}.panda.happy .blush{opacity:.8}
+.panda.wave .armR{animation:wave .5s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-20deg)}to{transform:rotate(-150deg)}}
+.panda.sleeping .eyes-open,.panda.sleeping .eyes-happy{display:none}
+.panda.sleeping .eyes-closed,.panda.sleeping .zzz{display:block}
+.panda.sleeping .head{transform:rotate(-8deg) translateY(3px);transition:transform .6s}
+.panda.sleeping .bodyg{animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.04,.97)}}
+.panda .zzz text{font:700 11px Inter,sans-serif;fill:var(--muted);animation:zz 2.4s ease-in-out infinite}
+.panda .zzz text:nth-child(2){animation-delay:.8s}.panda .zzz text:nth-child(3){animation-delay:1.6s}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-16px)}}
+.panda.eating .held,.panda.eating .munch{display:block}
+.panda.eating .mouth{display:none}
+.panda.eating .munch{animation:munch .22s ease-in-out infinite alternate}
+.panda.eating .armR{transform:rotate(-55deg)}
+@keyframes munch{to{transform:scaleY(.3)}}
+.panda.jump .inner{animation:jump .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes jump{40%{transform:translateY(-42px) rotate(-6deg)}70%{transform:translateY(0) scale(1.08,.92)}}
+.panda .bubble{position:absolute;bottom:calc(100% - 4px);left:50%;transform:translate(-50%,6px) scale(.9);background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow);font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.panda .bubble::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--surface)}
+.panda .bubble.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.bamboo{position:fixed;top:0;left:0;z-index:44;width:28px;height:46px;pointer-events:none}
+.bamboo svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
+.bamboo.holding svg{animation:wig .18s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes wig{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.panda .held{transform:scale(var(--hs,1));transform-origin:50% 100%}
+body.growing{user-select:none}
+.bamboo.landed{animation:land .3s ease-out}
+@keyframes land{40%{transform:var(--end) rotate(-14deg)}}
+.heart{position:fixed;z-index:46;pointer-events:none;font-size:16px;animation:heart 1.1s ease-out forwards}
+@keyframes heart{to{transform:translate(var(--hx),-60px) scale(1.3);opacity:0}}
+.iconbtn.panda-btn{font-size:15px}
+.iconbtn.panda-btn.dim{filter:grayscale(1);opacity:.55}
+
+@media (max-width:860px){
+  .panda{--pw:74px}
+  .scene .grove{width:140px;opacity:calc(var(--grove-o) * .7)}
+  .scene .sun,.scene .moon{right:4%;top:70px}
+  .links{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .research,.grid,.skills,.two,.hack{grid-template-columns:1fr}
+  .search input{width:100%}
+  .search{width:100%}
+  header{padding-top:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="scene" id="scene" aria-hidden="true"><div class="haze"></div><div class="sun"></div><div class="moon"></div><div class="grove l"></div><div class="grove r"></div><div class="ground"></div></div>
+<div class="progress" id="progress"></div>
+
+<nav id="nav"><div class="wrap">
+  <a href="#top" class="logo">Chirag Sharma</a>
+  <div class="links" id="links">
+    <a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="iconbtn panda-btn" id="pandaBtn" aria-label="Hide the panda" title="Hide the panda">🐼</button>
+    <button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="btn sm" href="Chirag_Sharma_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+  </div>
+</div></nav>
+
+<header id="top"><div class="wrap">
+  <div class="pill"><i></i>M.S. CS @ NJIT · 4.0 GPA · Open to 2027 roles</div>
+  <h1>Hi, I'm<br><span class="name">Chirag Sharma.</span></h1>
+  <div class="role">&gt; I build <span class="typed" id="typed"></span><span class="caret"></span></div>
+  <p class="lede">IEEE-published AI researcher and software engineer. I research how RAG systems break, fine-tune LLMs, and ship real-time production software, from C++ thread pools to live trading dashboards.</p>
+  <div class="cta">
+    <a class="btn primary" href="#projects">See my work →</a>
+    <a class="btn" href="https://github.com/Chiraagrah" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/chirag-sharma-9b72b4268/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <div class="stats reveal">
+    <div class="stat"><b data-count="4.0" data-dec="1">0</b><span>GPA at NJIT</span></div>
+    <div class="stat"><b data-count="282931">0</b><span>medical images in my tumor-detection pipeline</span></div>
+    <div class="stat"><b data-count="77" data-suf="%">0</b><span>accuracy drop from my RAG poisoning attack</span></div>
+    <div class="stat"><b data-count="20" data-suf="+">0</b><span>projects shipped</span></div>
+  </div>
+</div>
+
+<section id="research"><div class="wrap">
+  <div class="reveal">
+    <div class="eyebrow">01 · Research</div>
+    <h2>What I'm working on now</h2>
+    <p class="sub">Faculty-advised research at NJIT across AI security, scientific ML, and medical imaging.</p>
+  </div>
+  <div class="research">
+    <div class="card rcard reveal">
+      <div class="when">Sep 2026 – now <span class="status">active</span></div>
+      <h3>Poisoning multi-agent RAG</h3>
+      <div class="org">RAG Security · NJIT</div>
+      <p>A new knowledge-base poisoning attack: a weak-link matrix finds the most exploitable pipeline stage, and a genetic algorithm evolves adversarial documents.</p>
+      <div class="big">0.35 → 0.08<small>exact-match accuracy on MuSiQue with only 2 poison docs · 58% attack success</small></div>
+    </div>
+    <div class="card rcard reveal">
+      <div class="when">Sep 2026 – now <span class="status">active</span></div>
+      <h3>Neural surrogates for pharmacokinetics</h3>
+      <div class="org">Graduate Research Assistant · NJIT</div>
+      <p>Training neural networks that replace a slow ODE-based PBPK simulator to predict skin permeability (Kp), validated with global sensitivity analysis so they reproduce the simulator's behavior, not just its curves.</p>
+      <div class="big">3%<small>Cmax prediction error</small></div>
+    </div>
+    <div class="card rcard reveal">
+      <div class="when">Sep 2025 – Jan 2026</div>
+      <h3>Glioma tumor-cell detection</h3>
+      <div class="org">AI Researcher · team lead · NJIT</div>
+      <p>Led a 5-person team building a deep learning pipeline over 282,931 brain-scan images. Owned the architecture and the evaluation design against clinical ground truth.</p>
+      <div class="big">6.3×<small>lower residual-tumor risk · ~95% accuracy</small></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <div class="reveal">
+    <div class="eyebrow">02 · Projects</div>
+    <h2>Things I've built</h2>
+    <p class="sub">From production websites with live market data to RL-trained LLM agents. Filter by what you care about.</p>
+  </div>
+  <div class="toolbar reveal">
+    <div class="filters" id="filters"></div>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search projects or tech" aria-label="Search projects"></label>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="more"><button class="btn" id="moreBtn">Show all projects ↓</button></div>
+</div></section>
+
+<dialog id="modal"><button class="iconbtn close" id="closeModal" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div id="modalBody"></div></dialog>
+
+<section id="experience"><div class="wrap">
+  <div class="reveal">
+    <div class="eyebrow">03 · Experience</div>
+    <h2>Where I've been</h2>
+    <p class="sub">Research labs, a software internship, and a lot of teaching other people to code.</p>
+  </div>
+  <div class="timeline">
+    <div class="titem reveal"><div class="trow"><h3>Graduate Research Assistant</h3><span class="when">Sep 2026 – Present</span></div><div class="org">New Jersey Institute of Technology</div><p>ML and statistical modeling pipeline for transdermal permeability. Generates and validates large simulation datasets and merges them with real experimental data.</p></div>
+    <div class="titem reveal"><div class="trow"><h3>Graduate Researcher, RAG Security</h3><span class="when">Sep 2026 – Present</span></div><div class="org">New Jersey Institute of Technology</div><p>Attacking and probing multi-agent RAG pipelines for retrieval-stage vulnerabilities on Slurm HPC.</p></div>
+    <div class="titem reveal"><div class="trow"><h3>AI Researcher</h3><span class="when">Sep 2025 – Jan 2026</span></div><div class="org">New Jersey Institute of Technology</div><p>Led a 5-person team on glioma tissue classification across 282,931 scans.</p></div>
+    <div class="titem reveal"><div class="trow"><h3>Tech Researcher</h3><span class="when">Aug 2023 – Aug 2024</span></div><div class="org">Guru Tegh Bahadur Institute of Technology</div><p>Built an ML crop recommendation engine (15% yield gain) and integrated solar-powered spectroscopy sensors with a mobile app, with field results in under 500 ms. Published at IEEE ICECSP 2024.</p></div>
+    <div class="titem reveal"><div class="trow"><h3>Software Engineering Intern</h3><span class="when">Jul 2023 – Aug 2023</span></div><div class="org">Impex Overseas General Trading LLC</div><p>PHP REST APIs for a manager analytics dashboard; SQL optimization cut data retrieval time 20%.</p></div>
+    <div class="titem reveal"><div class="trow"><h3>Creative Lead</h3><span class="when">Aug 2022 – Aug 2023</span></div><div class="org">Google Developer Student Club</div><p>Ran 25+ workshops and hackathons for 500+ students; grew event participation 30%.</p></div>
+    <div class="titem reveal"><div class="trow"><h3>Creative Lead</h3><span class="when">Dec 2021 – Dec 2022</span></div><div class="org">TPG Guild Delhi</div><p>Organized hackathons and learning sessions across Delhi to bring more women into the web3 builder ecosystem.</p></div>
+    <div class="titem reveal"><div class="trow"><h3>IoT &amp; Robotics Lab Ambassador</h3><span class="when">2019 – 2021</span></div><div class="org">School lab</div><p>Set up a new lab from scratch and built 20+ projects in 3 to 4 months: robo soccer, robo wars, RF-controlled robots, and MiRA, a voice-controlled smart mirror with Alexa.</p></div>
+  </div>
+</div></section>
+
+<section id="hackathons"><div class="wrap">
+  <div class="reveal">
+    <div class="eyebrow">Hackathons</div>
+    <h2>Built under a deadline</h2>
+    <p class="sub">Weekend sprints that turned into real projects, and one that turned into a published paper.</p>
+  </div>
+  <div class="hack">
+    <div class="card rcard reveal"><div class="when">2026 · Brooklyn</div><h3>GDG Brooklyn</h3><div class="org">Shinobi War · gesture-controlled PvP game</div><p>A multiplayer web game where players cast jutsu with webcam hand signs and fight head to head. MediaPipe tracks hands, a TensorFlow.js model recognizes the signs, and WebRTC connects players, with custom player art and hit animations.</p><div class="rlinks"><a href="https://shinobi-war-sigma.vercel.app" target="_blank" rel="noopener">Play it ↗</a><a href="https://github.com/ArthNangar/shinobi_war" target="_blank" rel="noopener">Code ↗</a></div></div>
+    <div class="card rcard reveal"><div class="when">2023 · Delhi</div><h3>Solana Hacker House</h3><div class="org">Malayan Tiger NFT Marketplace</div><p>A web and mobile marketplace for our own hand-designed tiger NFTs on Solana, with the proceeds going to Malayan tiger conservation.</p></div>
+    <div class="card rcard reveal"><div class="when">2023 · Bangalore</div><h3>ETHIndia</h3><div class="org">Decentralized loan approval</div><p>Built a decentralized loan approval system with my team.</p></div>
+    <div class="card rcard reveal"><div class="when">2022</div><h3>Smart India Hackathon</h3><div class="org">Smart farming</div><p>Submitted a smart farming idea: spectroscopy soil sensors with ML crop recommendation. I later developed it into my IEEE ICECSP 2024 paper.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap two">
+  <div class="card box reveal">
+    <div class="eyebrow">Publication</div>
+    <h3>Spectroscopy Sensor and Mobile App and AI Integration for Real-Time Soil Analysis</h3>
+    <p class="muted" style="margin-bottom:18px">IEEE ICECSP 2024 · benchmarked 7 ML algorithms; Random Forest reached 99.09% accuracy</p>
+    <a class="btn sm" href="https://doi.org/10.1109/ICECSP61809.2024.10698620" target="_blank" rel="noopener">Read on IEEE Xplore ↗</a>
+  </div>
+  <div class="card box reveal">
+    <div class="eyebrow">Education</div>
+    <div class="edu"><div><b>M.S. Computer &amp; Information Sciences</b><span class="muted">New Jersey Institute of Technology · Provost Scholarship · 2025 – 2027</span></div><span class="gpa">4.0 / 4.0</span></div>
+    <div class="edu"><div><b>B.Tech Computer Science</b><span class="muted">GGSIP University, New Delhi · 2021 – 2025</span></div><span class="gpa">9.4 / 10</span></div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="reveal">
+    <div class="eyebrow">04 · Toolbox</div>
+    <h2>What I work with</h2>
+    <p class="sub">Comfortable from CUDA streams to CSS.</p>
+  </div>
+  <div class="skills" id="skillsGrid"></div>
+  <div class="focus reveal" id="focus"></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="card contact reveal">
+    <div class="eyebrow">05 · Contact</div>
+    <h2>Let's build something.</h2>
+    <p class="sub">Looking for software engineering, ML and AI research roles. My inbox is open.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:chirag.sharma1701@gmail.com">chirag.sharma1701@gmail.com</a>
+      <button class="btn" id="copyBtn" aria-label="Copy email address">Copy</button>
+      <a class="btn" href="Chirag_Sharma_Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+    </div>
+  </div>
+</div></section>
+
+<footer>Designed &amp; built by Chirag Sharma · Newark, NJ</footer>
+
+<button class="iconbtn totop" id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="toast" id="toast">Email copied</div>
+
+<div class="panda" id="panda" role="img" aria-label="A cute panda mascot. Click it to say hi, or click the page to drop bamboo.">
+  <div class="bubble" id="bubble"></div>
+  <div class="inner"><svg viewBox="0 0 100 100" aria-hidden="true">
+    <ellipse class="shadow" cx="50" cy="96" rx="27" ry="3.5"/>
+    <g class="legL"><ellipse cx="37" cy="87" rx="9.5" ry="8" fill="#1f1f23"/><ellipse cx="37" cy="90" rx="5" ry="3" fill="#3a3a40"/></g>
+    <g class="legR"><ellipse cx="63" cy="87" rx="9.5" ry="8" fill="#1f1f23"/><ellipse cx="63" cy="90" rx="5" ry="3" fill="#3a3a40"/></g>
+    <g class="bodyg">
+      <ellipse cx="50" cy="72" rx="24" ry="19" fill="#fff" stroke="#1f1f23" stroke-width="1.6"/>
+      <ellipse cx="50" cy="75" rx="13" ry="11" fill="#f4f1ea"/>
+      <g class="armL"><ellipse cx="29" cy="70" rx="7" ry="11.5" fill="#1f1f23" transform="rotate(22 29 70)"/></g>
+      <g class="armR">
+        <ellipse cx="71" cy="70" rx="7" ry="11.5" fill="#1f1f23" transform="rotate(-22 71 70)"/>
+        <g class="held"><rect x="70" y="50" width="4" height="26" rx="2" fill="#5fa84a" transform="rotate(12 72 63)"/><rect x="70" y="58" width="4" height="1.6" fill="#3f7d31" transform="rotate(12 72 63)"/><path d="M75 52 q8 -5 12 -2 q-6 4 -12 2Z" fill="#7cc35f"/></g>
+      </g>
+      <g class="head">
+        <circle cx="29" cy="25" r="9.5" fill="#1f1f23"/><circle cx="71" cy="25" r="9.5" fill="#1f1f23"/>
+        <circle cx="29" cy="25" r="4.5" fill="#3a3a40"/><circle cx="71" cy="25" r="4.5" fill="#3a3a40"/>
+        <ellipse cx="50" cy="44" rx="28" ry="23.5" fill="#fff" stroke="#1f1f23" stroke-width="1.6"/>
+        <ellipse cx="38.5" cy="45" rx="7.5" ry="9.5" fill="#1f1f23" transform="rotate(28 38.5 45)"/>
+        <ellipse cx="61.5" cy="45" rx="7.5" ry="9.5" fill="#1f1f23" transform="rotate(-28 61.5 45)"/>
+        <g class="eyes-open">
+          <circle cx="40" cy="44" r="3.8" fill="#fff"/><circle cx="60" cy="44" r="3.8" fill="#fff"/>
+          <g class="pupil"><circle cx="40" cy="44" r="2.2" fill="#1f1f23"/><circle cx="60" cy="44" r="2.2" fill="#1f1f23"/><circle cx="40.9" cy="43" r=".8" fill="#fff"/><circle cx="60.9" cy="43" r=".8" fill="#fff"/></g>
+        </g>
+        <g class="eyes-happy" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M36.5 45.5 q3.5 -4.5 7 0"/><path d="M56.5 45.5 q3.5 -4.5 7 0"/></g>
+        <g class="eyes-closed" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M36.5 44 q3.5 3.5 7 0"/><path d="M56.5 44 q3.5 3.5 7 0"/></g>
+        <circle class="blush" cx="30" cy="54" r="3.8" fill="#ff8fa3"/><circle class="blush" cx="70" cy="54" r="3.8" fill="#ff8fa3"/>
+        <ellipse cx="50" cy="52.5" rx="3.4" ry="2.3" fill="#1f1f23"/>
+        <path class="mouth" d="M46.5 56 q1.8 2.4 3.5 0 q1.7 2.4 3.5 0" fill="none" stroke="#1f1f23" stroke-width="1.3" stroke-linecap="round"/>
+        <ellipse class="munch" cx="50" cy="57.5" rx="2.6" ry="2" fill="#c2455d"/>
+      </g>
+    </g>
+    <g class="zzz"><text x="70" y="18">z</text><text x="77" y="12">z</text><text x="84" y="6">Z</text></g>
+  </svg></div>
+</div>
+
+<script>
+const GH = n => 'https://github.com/' + n;
+const P = [
+ {t:'Swiss Gold International',i:'🪙',c:['fullstack','systems'],f:1,m:'Live in production · sub-second updates · 23/5',d:'Production website streaming live gold and silver prices to users interested in trading. A custom MQL5 Expert Advisor pushes prices through Firebase to WebSocket clients, with zero server-side compute.',tags:['Next.js','Firebase','WebSocket','MQL5','Java'],live:'https://www.swissgoldny.com'},
+ {t:'NodeRAG',i:'🕸️',c:['ai','fullstack'],f:1,m:'539 nodes · 901 edges · 4-hop reasoning',d:'Extends the NodeRAG paper to live databases: SQLite schemas become a 7-type heterogeneous graph. FAISS, 2-hop PageRank and a GraphSAGE GNN retrieve multi-hop context for Claude, with cited answers streamed into a React + D3.js graph UI.',tags:['Python','FastAPI','GraphSAGE','FAISS','React','D3.js'],gh:'noderag_northwind'},
+ {t:'GRPO Database Agent',i:'🧠',c:['ai','systems'],f:1,m:'In progress · 7B fine-tuned vs 70B zero-shot',d:'Teaching Qwen2.5-7B to query a relational database with reinforcement learning (GRPO). A multithreaded C++ verifier scores thousands of rollout queries per step.',tags:['Python','C++17','vLLM','TRL','RL']},
+ {t:'BioRAG',i:'🧬',c:['ai'],m:'182K+ questions · −40% GPU memory',d:'Fine-tuned BioMistral 7B with QLoRA on medical exam questions, then ran a 4-way ablation (base, fine-tuned, RAG, combined) scored on accuracy, ROUGE and BERTScore.',tags:['PyTorch','QLoRA','HuggingFace','FAISS'],gh:'Bio-Rag'},
+ {t:'PromptGuard',i:'🛡️',c:['ai'],m:'88.79% accuracy · 100% precision',d:'DistilBERT classifier that catches prompt-injection attacks on AI agents, with a full pipeline from EDA to batch inference.',tags:['PyTorch','DistilBERT','Transformers'],gh:'Prompt-Guard'},
+ {t:'ConcurrentKitchen',i:'⚙️',c:['systems'],m:'Thread pool · 2 producer-consumer queues',d:'Multithreaded HTTP server in C++ modeled as a restaurant kitchen. RAII sockets, atomics and condition variables, plus load tests showing queue wait growing linearly past capacity.',tags:['C++','Winsock2','Concurrency'],gh:'ConcurrentKitchen'},
+ {t:'Physician Targeting Model',i:'💊',c:['data','ai'],m:'+82 pt lift over random · p < 0.000001',d:'Ranks 15,000 California physicians by likelihood of adopting Tirzepatide, built on real CMS Medicare Part D claims and shipped as a Streamlit dashboard.',tags:['XGBoost','scikit-learn','Streamlit'],gh:'pharma-sales-recommender'},
+ {t:'Lottery Ticket Pruning',i:'✂️',c:['ai'],m:'−53.5% params · −0.04 pt accuracy',d:'Tested the idea that most neurons are redundant: pruned an MNIST MLP from [256,128] to [128,64] hidden units and retrained it to 97.74% accuracy.',tags:['PyTorch','Pruning','MNIST'],gh:'LotteryTicketHypothesisTesting'},
+ {t:'MapReduce on Hadoop',i:'🐘',c:['data','systems'],m:'9.8M records in 58 s · shuffle cut to 139 records',d:'Built a 4-node Hadoop cluster on AWS EC2 and ran a Java MapReduce job over 893.5 MB of airline data. A map-side combiner shrank 9.8M map outputs to 139 before the shuffle, and YARN was tuned to run on 1 GB-RAM nodes.',tags:['Java','Hadoop','HDFS','AWS EC2']},
+ {t:'In-Store Customer Monitor',i:'📹',c:['cv'],m:'30 fps · 3 zones · 90%+ less bandwidth',d:'Edge vision system that tracks customer dwell time from CCTV. Benchmarked RF-DETR against background subtraction and shipped the cheaper one.',tags:['OpenCV','RF-DETR','Python'],gh:'Customer-Interaction-Counting'},
+ {t:'Deep Learning Portfolio',i:'🔬',c:['ai','cv'],m:'6 notebooks · CUDA streams',d:'CNN ensembles and model-agreement analysis, Beam Dropout Search, a U-Net channel reconstructor, a transductive transformer, VGG19 style transfer and GRU/LSTM forecasting.',tags:['PyTorch','CUDA','U-Net','Transformers'],gh:'DeepLearning'},
+ {t:'Research Lab Manager',i:'🗄️',c:['fullstack','data'],m:'49+ endpoints · 20+ concurrent users',d:'Flask and MySQL app with trigger-enforced business rules and transactional multi-table writes.',tags:['Flask','MySQL','REST'],gh:'Research-Lab-Manager-Application'},
+ {t:'Malayan Tiger NFT Marketplace',i:'🐅',c:['fullstack'],m:'Solana Hacker House Delhi 2023 · proceeds to conservation',d:'A web and mobile marketplace for our own hand-designed tiger NFTs on Solana, with the money going to protect Malayan tigers.',tags:['Flutter','Dart','Solana'],url:'https://github.com/gagandeepkaur15/Tiger-dev'},
+ {t:'JWT Auth & Calculations API',i:'🔐',c:['fullstack'],m:'Unit + integration + Playwright E2E',d:'FastAPI service with JWT auth, PostgreSQL and Jinja pages, shipped through Docker and GitHub Actions CI/CD.',tags:['FastAPI','PostgreSQL','Docker'],gh:'module13_is601'},
+ {t:'AI Math Learning App',i:'➗',c:['fullstack','ai'],m:'Live on Vercel',d:'Gamified math learning with Clerk auth, AI assistance and personalized quizzes.',tags:['Next.js','TypeScript','Drizzle','Neon'],gh:'DuoLingo',live:'https://duo-lingo-delta.vercel.app'},
+ {t:'Car Parking Detection',i:'🅿️',c:['cv'],m:'98.24% accuracy · 1,000+ images',d:'Detects vacant parking spots with image processing and an SVM.',tags:['OpenCV','SVM','scikit-learn'],gh:'Car-Parking-Slot-Detection'},
+ {t:'Generational Car Racing',i:'🏎️',c:['ai'],m:'10% faster laps',d:'Cars learn the optimal racing line through evolutionary training in Pygame.',tags:['Python','Pygame','Evolutionary'],gh:'Generational-Car-Racing'},
+ {t:'AI Search Visualizer',i:'🧭',c:['ai'],m:'A* · Greedy · BFS · DFS',d:'Visual comparison of classic search algorithms on path optimality and memory use.',tags:['Python','Algorithms'],gh:'AI-Search-Algorithms'},
+ {t:'Swamp Monitoring Drone',i:'🚁',c:['iot'],m:'Custom-built · camera + radar + gas sensor',d:'A drone for remote swamp inspection, built from separately sourced parts (flight controller, propellers, ESCs, battery) that I calibrated together, not a store-bought kit.',tags:['Drone','Sensors','Remote sensing']},
+ {t:'MiRA: AI Smart Mirror',i:'🪞',c:['iot'],m:'Raspberry Pi · Alexa built in',d:'A mirror you can see yourself in and talk to, with Alexa, Google Calendar, Spotify, news and daily thoughts on the display.',tags:['Raspberry Pi','Alexa','IoT']},
+ {t:'Autonomous Cleaning Robot',i:'🧹',c:['iot'],m:'Floor mapping · obstacle avoidance',d:'Maps a floor with an onboard ground-mapping algorithm, then cleans it while steering around obstacles.',tags:['Arduino / Raspberry Pi','Robotics']},
+ {t:'Robo Wars Robot',i:'🤖',c:['iot'],m:'20 kg · wedge attack',d:'A combat robot with a wedge attack system, built to competition size and weight limits on a 20V DC supply.',tags:['Robotics','RF control']},
+ {t:'Robo Soccer Robots',i:'⚽',c:['iot'],m:'2 robots · attacker + defender',d:'Two robots with role-specific designs: one built to defend the goal, the other to attack.',tags:['Robotics','RF control']},
+ {t:'Obstacle-Avoiding Robot',i:'🚧',c:['iot'],m:'Autonomous navigation',d:'Detects obstacles and steers around them on its own.',tags:['Arduino','Sensors']},
+ {t:'Line-Following Robot',i:'〰️',c:['iot'],m:'My first robot · IR sensors',d:'Follows a track using IR sensors. Where it all started.',tags:['Arduino','IR sensors']},
+ {t:'Priority Round-Robin Scheduler',i:'⏱️',c:['systems'],m:'3 priority levels',d:'OS course project simulating a priority round-robin CPU scheduler with per-process signal tracking.',tags:['C++','OS'],gh:'Priority-Round-Robin-Scheduling-With-Signals'},
+];
+const CATS={all:'All',ai:'AI / ML',systems:'Systems',fullstack:'Full-stack',data:'Data',cv:'Vision',iot:'IoT / Robotics'};
+const ico={gh:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>',live:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>'};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const repoOf=p=>p.gh?GH('Chiraagrah/'+p.gh):p.url;
+const linksOf=p=>{const r=repoOf(p);return (r?`<a href="${r}" target="_blank" rel="noopener" aria-label="Source code" title="Source code">${ico.gh}</a>`:'')+(p.live?`<a href="${p.live}" target="_blank" rel="noopener" aria-label="Live site" title="Live site">${ico.live}</a>`:'')};
+
+let filter='all', showAll=false, query='';
+const grid=document.getElementById('grid'), fl=document.getElementById('filters'), moreBtn=document.getElementById('moreBtn'), q=document.getElementById('q');
+Object.entries(CATS).forEach(([k,v])=>{const n=k==='all'?P.length:P.filter(p=>p.c.includes(k)).length;const b=document.createElement('button');b.className='chip'+(k==='all'?' on':'');b.innerHTML=`${v}<span class="n">${n}</span>`;b.onclick=()=>{filter=k;[...fl.children].forEach(c=>c.classList.toggle('on',c===b));render()};fl.appendChild(b)});
+q.addEventListener('input',()=>{query=q.value.trim().toLowerCase();render()});
+function render(){
+  grid.innerHTML='';
+  const list=P.filter(p=>(filter==='all'||p.c.includes(filter))&&(!query||(p.t+' '+p.d+' '+p.m+' '+p.tags.join(' ')).toLowerCase().includes(query)));
+  const limited=filter==='all'&&!query&&!showAll;
+  const shown=limited?list.slice(0,6):list;
+  if(!list.length)grid.innerHTML='<div class="empty">No projects match that search.</div>';
+  shown.forEach((p,idx)=>{
+    const el=document.createElement('article');
+    el.className='card pcard';el.tabIndex=0;el.style.animationDelay=(idx*30)+'ms';
+    el.innerHTML=`<div class="ptop"><div class="icon">${p.i}</div><div class="plinks">${linksOf(p)}</div></div><h3>${esc(p.t)}${p.f?'<span class="feat-badge">Featured</span>':''}</h3><p>${esc(p.d)}</p><div class="metric">${esc(p.m)}</div><div class="tags">${p.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+    el.addEventListener('click',e=>{if(!e.target.closest('a'))openModal(p)});
+    el.addEventListener('keydown',e=>{if(e.key==='Enter')openModal(p)});
+    grid.appendChild(el);
+  });
+  moreBtn.parentElement.style.display=(filter==='all'&&!query&&list.length>6)?'':'none';
+  moreBtn.textContent=showAll?'Show fewer ↑':`Show all ${list.length} projects ↓`;
+}
+moreBtn.onclick=()=>{showAll=!showAll;render();if(!showAll)document.getElementById('projects').scrollIntoView()};
+render();
+
+// project detail modal
+const modal=document.getElementById('modal'), mb=document.getElementById('modalBody');
+function openModal(p){
+  const r=repoOf(p);
+  mb.innerHTML=`<div class="icon">${p.i}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="metric">${esc(p.m)}</div><div class="tags">${p.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="cta">${r?`<a class="btn sm" href="${r}" target="_blank" rel="noopener">Source code ↗</a>`:''}${p.live?`<a class="btn sm primary" href="${p.live}" target="_blank" rel="noopener">Live site ↗</a>`:''}</div>`;
+  modal.showModal();
+}
+document.getElementById('closeModal').onclick=()=>modal.close();
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+
+const S={'Languages':['Python','C++17','Java','SQL','TypeScript','JavaScript','Dart','PHP','MQL5'],'AI & LLMs':['PyTorch','HuggingFace','QLoRA / LoRA','RAG','GRPO','vLLM','FAISS','Claude API','TensorFlow','scikit-learn','XGBoost','OpenCV'],'Systems & Infra':['Docker','AWS EC2','CI/CD','Hadoop','Slurm HPC','Linux','CUDA','Multithreading','WebSocket'],'Backend':['FastAPI','Flask','REST','JWT','Firebase','PostgreSQL','MySQL','NoSQL'],'Frontend':['React','D3.js','Next.js','Flutter','Streamlit','HTML / CSS'],'Research':['Surrogate modeling','Sensitivity analysis','A/B testing','Adversarial ML','Ablation studies']};
+document.getElementById('skillsGrid').innerHTML=Object.entries(S).map(([k,v])=>`<div class="card skill reveal"><h4>${k}</h4><div class="tags">${v.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+const words=['RAG','LLM agents','C++ servers','knowledge graphs','AI security','real-time pipelines','computer vision','neural surrogates'];
+document.getElementById('focus').innerHTML=words.map(w=>`<span>${w}</span>`).join('');
+
+// typed roles
+const roles=['LLM systems that reason over graphs.','attacks that break RAG pipelines.','real-time production software.','neural surrogates for science.','multithreaded C++ servers.'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ty=document.getElementById('typed');
+if(reduce){ty.textContent=roles[0]}else{let r=0,ch=0,del=false;(function tick(){const w=roles[r];ty.textContent=w.slice(0,ch);if(!del&&ch<w.length){ch++;setTimeout(tick,45)}else if(!del){del=true;setTimeout(tick,1800)}else if(ch>0){ch--;setTimeout(tick,20)}else{del=false;r=(r+1)%roles.length;setTimeout(tick,300)}})()}
+
+// theme toggle
+document.getElementById('themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};
+
+// copy email
+const toast=document.getElementById('toast');
+document.getElementById('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText('chirag.sharma1701@gmail.com')}catch(e){}toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1600)};
+
+// scroll: nav border, progress bar, back-to-top, scrollspy
+const nav=document.getElementById('nav'), bar=document.getElementById('progress'), toTop=document.getElementById('totop');
+const navLinks=[...document.querySelectorAll('#links a')], secs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){
+  const y=scrollY, h=document.documentElement.scrollHeight-innerHeight;
+  nav.classList.toggle('scrolled',y>10);
+  bar.style.width=(h>0?y/h*100:0)+'%';
+  toTop.classList.toggle('show',y>700);
+  let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)cur=i});
+  if(innerHeight+y>=document.documentElement.scrollHeight-4)cur=secs.length-1;
+  navLinks.forEach((a,i)=>a.classList.toggle('active',i===cur));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+toTop.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// ---------- bamboo-forest background ----------
+(()=>{
+  const sc=document.getElementById('scene');
+  const rng=seed=>()=>(seed=(seed*16807)%2147483647)/2147483647;
+  function grove(seed){
+    const r=rng(seed);let g='';
+    const stalks=[{x:34,w:12,o:1},{x:74,w:9,o:.7},{x:110,w:14,o:.9},{x:156,w:8,o:.55},{x:192,w:10,o:.4}];
+    for(const s of stalks){
+      const top=60+r()*440;
+      g+=`<g fill-opacity="${s.o}"><rect x="${s.x}" y="${top}" width="${s.w}" height="${1000-top}" rx="${s.w/2}"/>`;
+      for(let y=top+40+r()*30;y<990;y+=70+r()*40){
+        g+=`<rect x="${s.x-1.5}" y="${y.toFixed(1)}" width="${s.w+3}" height="3" rx="1.5"/>`;
+        if(r()<.55){const side=r()<.5?-1:1, n=2+Math.floor(r()*3), ax=side>0?s.x+s.w:s.x;
+          for(let k=0;k<n;k++){const L=26+r()*24, A=-15+k*24+r()*12, rot=side>0?-A:180+A;
+            g+=`<path transform="translate(${ax} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})" d="M0 0 q${L*.5} ${-L*.22} ${L} 0 q${-L*.5} ${L*.22} ${-L} 0Z"/>`}}
+      }
+      g+='</g>';
+    }
+    return `<svg viewBox="0 0 230 1000" preserveAspectRatio="xMidYMax slice" width="100%" height="100%" fill="currentColor">${g}</svg>`;
+  }
+  sc.querySelector('.grove.l').innerHTML=grove(7);
+  sc.querySelector('.grove.r').innerHTML=grove(1234);
+  // grass along the bottom, where the panda walks
+  const gr=rng(99);let blades='';for(let x=0;x<1600;x+=5){const h=7+gr()*17;blades+=`M${x} 30 L${(x+2.5).toFixed(1)} ${(30-h).toFixed(1)} L${x+5} 30Z`}
+  sc.querySelector('.ground').innerHTML=`<svg viewBox="0 0 1600 30" preserveAspectRatio="none" width="100%" height="100%" fill="currentColor"><path d="${blades}"/><rect y="26" width="1600" height="4"/></svg>`;
+  // drifting bamboo leaves
+  const leaf='<svg viewBox="0 0 20 20"><path d="M2 18 Q2 4 18 2 Q16 16 2 18Z" fill="currentColor"/><path d="M3 17 L15 5" stroke="rgba(0,0,0,.18)" stroke-width=".8"/></svg>';
+  for(let i=0;i<9;i++){const d=document.createElement('div');d.className='leaf';const dur=16+Math.random()*14;
+    d.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;animation-duration:${dur.toFixed(1)}s;animation-delay:${(-Math.random()*dur).toFixed(1)}s;--dx:${(Math.random()*160-80).toFixed(0)}px;--rot:${(180+Math.random()*360).toFixed(0)}deg;transform:scale(${(.7+Math.random()*.6).toFixed(2)})`;
+    d.innerHTML=leaf;sc.appendChild(d)}
+  // fireflies (shown only in dark mode)
+  for(let i=0;i<16;i++){const f=document.createElement('div');f.className='fly';const dur=5+Math.random()*5;
+    f.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;top:${(25+Math.random()*70).toFixed(1)}%;animation-duration:${dur.toFixed(1)}s;animation-delay:${(-Math.random()*dur).toFixed(1)}s;--fx:${(Math.random()*80-40).toFixed(0)}px;--fy:${(Math.random()*-60-10).toFixed(0)}px`;
+    sc.appendChild(f)}
+})();
+
+// ---------- panda mascot ----------
+(()=>{
+  const pd=document.getElementById('panda'), bub=document.getElementById('bubble'), pupil=pd.querySelector('.pupil'), btn=document.getElementById('pandaBtn');
+  const W=()=>pd.offsetWidth, maxX=()=>innerWidth-W()-8;
+  let x=Math.min(48,maxX()), target=x, mode='wander', lastAct=performance.now(), nextWander=performance.now()+4000, bamboo=null, bubT, emoteT;
+  let mx=-1, my=-1, on=true;
+  try{on=localStorage.getItem('panda')!=='off'}catch(e){}
+  const setOn=v=>{on=v;pd.classList.toggle('off',!v);btn.classList.toggle('dim',!v);btn.title=btn.ariaLabel=v?'Hide the panda':'Show the panda';try{localStorage.setItem('panda',v?'on':'off')}catch(e){}};
+  setOn(on);
+  btn.onclick=()=>{setOn(!on);if(on)say('I\'m back! 🐼')};
+
+  // bamboo stalk drawn at size s (1 = a quick click, up to 3.2 = a long hold): taller, thicker, more joints and leaves
+  function bambooSVG(s){
+    const W=Math.round(28*(1+(s-1)*.35)), H=Math.round(46*s), sw=8*(1+(s-1)*.3), x0=(W-sw)/2;
+    let g=`<rect x="${x0}" y="2" width="${sw}" height="${H-3}" rx="${sw*.4}" fill="#6cb84f"/><rect x="${x0+sw*.18}" y="3" width="${sw*.25}" height="${H-5}" rx="1" fill="#93d377"/>`;
+    const n=Math.max(2,Math.round(H/16));
+    for(let i=1;i<n;i++){const y=2+(H-3)*i/n;
+      g+=`<rect x="${x0-1}" y="${y-1.3}" width="${sw+2}" height="2.6" rx="1.3" fill="#3f8a2e"/>`;
+      if(i%2===1){const L=9+3*s; g+=(i%4===1)
+        ?`<path d="M${x0+sw} ${y} q${L*.7} ${-L*.45} ${L} ${-L*1.2} q${-L*.9} ${L*.25} ${-L} ${L*1.2}Z" fill="#7cc35f"/>`
+        :`<path d="M${x0} ${y} q${-L*.7} ${-L*.45} ${-L} ${-L*1.2} q${L*.9} ${L*.25} ${L} ${L*1.2}Z" fill="#5aa342"/>`}}
+    return {W,H,html:`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`};
+  }
+  function say(t,ms=2600){bub.textContent=t;bub.classList.add('show');clearTimeout(bubT);bubT=setTimeout(()=>bub.classList.remove('show'),ms)}
+  function emote(cls,ms){pd.classList.add(cls);clearTimeout(emoteT);emoteT=setTimeout(()=>pd.classList.remove(cls),ms)}
+  function hearts(n=3){const r=pd.getBoundingClientRect();for(let i=0;i<n;i++){const h=document.createElement('span');h.className='heart';h.textContent=['❤','💕','✨'][i%3];h.style.left=(r.left+r.width/2-8+(Math.random()*30-15))+'px';h.style.top=(r.top+10)+'px';h.style.setProperty('--hx',(Math.random()*40-20)+'px');h.style.animationDelay=(i*.12)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),1500)}}
+  function wake(){lastAct=performance.now();if(mode==='sleep'){mode='wander';pd.classList.remove('sleeping');say('Huh?! I\'m awake! 😳',1800);emote('jump',600)}}
+
+  // poke the panda
+  pd.addEventListener('click',e=>{e.stopPropagation();wake();if(mode==='eat')return;
+    const lines=['Hi there! 👋','Psst… click a project card!','I run on bamboo & PyTorch 🌿','Hire Chirag! He feeds me well 🐼','Tickles! 😆','Click anywhere to drop me some bamboo!'];
+    say(lines[Math.floor(Math.random()*lines.length)]);emote('jump',600);pd.classList.add('happy');setTimeout(()=>pd.classList.remove('happy'),900);hearts(3)});
+
+  // press on the page to grow bamboo (longer hold = bigger stalk), release to drop it
+  let hold=null;
+  function placeHold(){const h=hold,{W:bw,H:bh,html}=bambooSVG(h.s);h.W=bw;h.H=bh;h.b.innerHTML=html;h.b.style.width=bw+'px';h.b.style.height=bh+'px';
+    h.left=Math.max(4,Math.min(innerWidth-bw-4,h.x-bw/2));h.top=Math.max(64,h.y-bh/2);h.b.style.transform=`translate(${h.left}px,${h.top}px)`}
+  function growLoop(t){if(!hold)return;hold.s=Math.min(3.2,Math.max(1,1+(t-hold.t0-150)/650));placeHold();
+    if(hold.s>1.9&&!hold.cheered){hold.cheered=true;pd.classList.add('happy');say('Bigger! Bigger! 🤩',1600)}
+    requestAnimationFrame(growLoop)}
+  function cancelHold(){document.body.classList.remove('growing');if(!hold)return;hold.b.remove();hold=null;pd.classList.remove('happy')}
+  document.addEventListener('pointerdown',e=>{
+    if(!on||e.button!==0||e.target.closest('a,button,input,label,dialog,.pcard,#panda'))return;
+    wake();
+    if(mode==='eat'){say('Still munching! 😋',1200);return}
+    if(bamboo){bamboo.remove();bamboo=null}
+    cancelHold();
+    const b=document.createElement('span');b.className='bamboo holding';document.body.appendChild(b);
+    hold={b,x:e.clientX,y:e.clientY,t0:performance.now(),s:1,cheered:false};placeHold();setTimeout(()=>{if(hold&&hold.b===b)document.body.classList.add('growing')},200);requestAnimationFrame(growLoop);
+  });
+  addEventListener('pointermove',e=>{if(hold&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>10)cancelHold()},{passive:true});
+  addEventListener('pointercancel',cancelHold);
+  addEventListener('pointerup',()=>{
+    document.body.classList.remove('growing');
+    if(!hold)return;const h=hold;hold=null;const b=h.b;
+    b.classList.remove('holding');pd.classList.remove('happy');
+    const end=`translate(${h.left}px,${innerHeight-h.H-2}px)`;b.style.setProperty('--end',end);
+    const fall=.5+.08*h.s;b.style.transition=`transform ${fall}s cubic-bezier(.5,0,.75,0)`;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transform=end}));
+    setTimeout(()=>b.classList.add('landed'),fall*1000);
+    bamboo=b;bamboo.size=h.s;mode='chase';target=Math.max(0,Math.min(maxX(),h.left+h.W/2-W()/2));
+    if(h.s>2.4)say('WOW, a giant bamboo! 🤩',1800);else if(Math.random()<.5)say('Ooh, bamboo! 🤤',1400);
+  });
+
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;wake()},{passive:true});
+  addEventListener('scroll',()=>wake(),{passive:true});
+  addEventListener('keydown',()=>wake());
+  addEventListener('resize',()=>{x=Math.min(x,maxX());target=Math.min(target,maxX())});
+
+  // happy when hovering projects
+  document.addEventListener('mouseover',e=>{if(e.target.closest('.pcard')&&mode!=='sleep')pd.classList.add('happy')});
+  document.addEventListener('mouseout',e=>{if(e.target.closest('.pcard'))pd.classList.remove('happy')});
+
+  // comments as sections come into view
+  const lines={research:'Ooh, research! 🔬',projects:'My favorite part! Tap a card ✨',experience:'Look how far he\'s come 🥹',skills:'So many tools! 🧰',contact:'Say hi to Chirag! 💌'};
+  const seen=new Set();
+  const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!seen.has(en.target.id)&&on&&mode!=='sleep'){seen.add(en.target.id);say(lines[en.target.id])}}),{threshold:.3});
+  Object.keys(lines).forEach(id=>{const s=document.getElementById(id);if(s)so.observe(s)});
+
+  setTimeout(()=>on&&say('Hi! Click anywhere to feed me bamboo 🌿',3600),1200);
+
+  function loop(t){
+    if(on){
+      // eyes follow the cursor
+      const r=pd.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height*.44;
+      if(mx>=0){const a=Math.atan2(my-cy,mx-cx), d=Math.min(1,Math.hypot(mx-cx,my-cy)/120);pupil.setAttribute('transform',`translate(${(Math.cos(a)*1.6*d).toFixed(2)} ${(Math.sin(a)*1.6*d).toFixed(2)})`)}
+      const near=mx>=0&&Math.hypot(mx-cx,my-cy)<130;
+      pd.classList.toggle('wave',near&&mode==='wander'&&!pd.classList.contains('walking'));
+
+      if(mode!=='sleep'&&mode!=='eat'&&t-lastAct>16000&&!near){mode='sleep';pd.classList.remove('walking','happy','wave');pd.classList.add('sleeping');pd.style.setProperty('--lean','0deg')}
+      if(mode==='wander'&&!reduce&&t>nextWander){target=Math.random()*maxX();nextWander=t+5000+Math.random()*6000}
+
+      if(mode==='wander'||mode==='chase'){
+        const dx=target-x, sp=mode==='chase'?3.2:1.1;
+        if(Math.abs(dx)>2){x+=Math.sign(dx)*Math.min(sp,Math.abs(dx));pd.classList.add('walking');pd.style.setProperty('--lean',(Math.sign(dx)*(mode==='chase'?7:4))+'deg')}
+        else{pd.classList.remove('walking');pd.style.setProperty('--lean','0deg');
+          if(mode==='chase'){mode='eat';const s=bamboo?bamboo.size:1;if(bamboo){bamboo.remove();bamboo=null}
+            pd.style.setProperty('--hs',(.8+.3*s).toFixed(2));pd.classList.add('eating');const dur=1400+800*s;say(s>2.4?'Nom nom nom nom… 😋':'Nom nom bamboo 😋',dur-200);
+            setTimeout(()=>{pd.classList.remove('eating');mode='wander';nextWander=performance.now()+3000;emote('happy',1200);hearts(Math.round(1+1.6*s));say(s>2.4?'Best. Snack. Ever. 💕':'Yum! Thank you 💕',1800)},dur)}}
+      }
+      pd.style.transform=`translateX(${x}px)`;
+    }
+    requestAnimationFrame(loop);
+  }
+  pd.style.transform=`translateX(${x}px)`;
+  requestAnimationFrame(loop);
+})();
+
+function count(el){const end=+el.dataset.count,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';const t0=performance.now(),dur=reduce?0:1400;(function f(t){const k=dur?Math.min((t-t0)/dur,1):1,v=end*(1-Math.pow(1-k,3));el.textContent=(dec?v.toFixed(dec):Math.round(v).toLocaleString())+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+</script>
+</body>
+</html>
