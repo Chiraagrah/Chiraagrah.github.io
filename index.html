@@ -29,7 +29,21 @@
   --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px -6px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:76px;scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+/* bamboo-stick scrollbar (replaces the hidden native one) */
+.bscroll{position:fixed;top:68px;right:5px;bottom:12px;width:14px;z-index:55;cursor:pointer}
+.bscroll::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;border-radius:2px;background:var(--grove);opacity:.18;transition:opacity .2s}
+.bscroll:hover::before{opacity:.35}
+.bthumb{position:absolute;left:2px;width:10px;top:0;height:60px;border-radius:5px;cursor:grab;touch-action:none;
+  background:repeating-linear-gradient(180deg,transparent 0 26px,#3f8a2e 26px 29px),linear-gradient(90deg,#4f9a39,#93d377 35%,#6cb84f 62%,#428a31);
+  box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s,width .15s,box-shadow .15s}
+.bscroll:hover .bthumb,.bthumb.drag{left:0;width:14px;border-radius:7px;box-shadow:0 2px 8px rgba(40,90,30,.4)}
+.bthumb.drag{cursor:grabbing}
+.bthumb::before,.bthumb::after{content:"";position:absolute;width:13px;height:6px;background:#7cc35f;border-radius:0 100% 0 100%;pointer-events:none}
+.bthumb::before{top:6px;right:70%;transform:rotate(25deg);transform-origin:right center}
+.bthumb::after{bottom:10px;left:70%;transform:rotate(-30deg);transform-origin:left center;background:#5aa342;border-radius:100% 0 100% 0}
+@media (pointer:coarse){.bscroll{display:none}}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--accent);color:#fff}
@@ -288,8 +302,43 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:36px 0 44px}
 .panda .shadow{fill:rgba(0,0,0,.13)}
 [data-theme=dark] .panda .shadow{fill:rgba(0,0,0,.45)}[data-theme=dark] .panda .armL>ellipse,[data-theme=dark] .panda .armR>ellipse{stroke:rgba(255,255,255,.55);stroke-width:1}
 .panda .arms-front{display:none}
-.panda:is(.ready,.kf-crane,.stretch,.wave,.dance,.kf-chop,.kf-punch) .arms-front{display:block}
-.panda:is(.ready,.kf-crane,.stretch,.wave,.dance,.kf-chop,.kf-punch) .arms-back{display:none}
+.panda:is(.ready,.kf-crane,.stretch,.wave,.dance,.kf-chop,.kf-punch,.climbing,.cling,.sliding) .arms-front{display:block}
+.panda:is(.ready,.kf-crane,.stretch,.wave,.dance,.kf-chop,.kf-punch,.climbing,.cling,.sliding) .arms-back{display:none}
+/* climbing the bamboo scrollbar: switch to a side profile hugging the stalk */
+.panda .side{display:none}
+.panda:is(.climbing,.cling,.sliding) .side{display:block}
+.panda:is(.climbing,.cling,.sliding) svg>:not(.side){display:none}
+.panda:is(.climbing,.cling,.sliding){z-index:56}
+.panda.cling .shead{transform-origin:45% 85%} /* in front of the bamboo stalk so the arms wrap over it */
+.panda .seye-happy{display:none}.panda:is(.happy,.cling) .side .seye{display:none}.panda:is(.happy,.cling) .side .seye-happy{display:block}
+/* climbing = the same front-facing pillow hug, shimmying up: body inches up, arms squeeze in turn, legs push */
+.panda.climbing .side{animation:shimmy .6s ease-in-out infinite;transform-origin:62% 70%}
+@keyframes shimmy{0%,100%{transform:translateY(0) scaleY(1)}40%{transform:translateY(-3px) scaleY(1.03)}70%{transform:translateY(1px) scaleY(.97)}}
+.panda.climbing .shead{animation:nuzzle 1.2s ease-in-out infinite;transform-origin:60% 80%}
+.panda.climbing .sarm.front{animation:squeezeA .6s ease-in-out infinite}
+.panda.climbing .sarm.back{animation:squeezeA .6s ease-in-out infinite .3s}
+.panda.climbing .sleg.front{animation:pushL .6s ease-in-out infinite}
+.panda.climbing .sleg.back{animation:pushL .6s ease-in-out infinite .3s}
+@keyframes squeezeA{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px) translateX(1px)}}
+@keyframes pushL{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.panda.cling .side{animation:snug 2.4s ease-in-out infinite;transform-origin:62% 70%}
+@keyframes snug{50%{transform:rotate(-3deg) translateX(1px)}}
+.panda.cling .shead{animation:nuzzle 2.2s ease-in-out infinite;transform-origin:60% 80%}
+@keyframes nuzzle{50%{transform:rotate(5deg) translateX(1px)}}
+.panda.sliding .sarm{transform:translateY(-4px)}.panda.sliding .sleg{transform:translateY(2px)}
+.panda.climbing .armL{animation:climbL .5s ease-in-out infinite alternate}
+.panda.climbing .armR{animation:climbR .5s ease-in-out infinite alternate}
+.panda.climbing .legL{animation:step .5s ease-in-out infinite}
+.panda.climbing .legR{animation:step .5s ease-in-out infinite .25s}
+@keyframes climbL{from{transform:translate(-12px,-12px) rotate(150deg) scaleY(1.12)}to{transform:translate(-9px,-3px) rotate(112deg)}}
+@keyframes climbR{from{transform:translate(9px,-3px) rotate(-112deg)}to{transform:translate(12px,-12px) rotate(-150deg) scaleY(1.12)}}
+.panda:is(.cling,.sliding) .armL{transform:translate(-12px,-12px) rotate(145deg) scaleY(1.12)}
+.panda:is(.cling,.sliding) .armR{transform:translate(12px,-12px) rotate(-145deg) scaleY(1.12)}
+.panda.cling .inner{animation:hang 2.4s ease-in-out infinite}
+@keyframes hang{50%{transform:rotate(4deg)}}
+.panda.sliding .legL{transform:translateY(-3px) rotate(10deg)}.panda.sliding .legR{transform:translateY(-3px) rotate(-10deg)}
+.panda.sliding .eyes-open{display:none}.panda.sliding .eyes-happy{display:block}
+.panda:is(.climbing,.cling,.sliding) .shadow{opacity:0}
 .panda .armL{transform-origin:70% 15%}.panda .armR{transform-origin:30% 15%}
 .panda .eyes-closed,.panda .eyes-happy,.panda .zzz,.panda .held,.panda .munch{display:none}
 .panda .blush{opacity:.35;transition:opacity .3s}
@@ -432,6 +481,7 @@ body.growing{user-select:none}
 <noscript><style>#loader{display:none}.reveal,.intro{opacity:1}</style></noscript>
 <div class="scene" id="scene" aria-hidden="true"><div class="haze"></div><div class="sun"></div><div class="moon"></div><div class="grove l"></div><div class="grove r"></div><div class="ground"></div></div>
 <div class="progress" id="progress"></div>
+<div class="bscroll" id="bscroll" aria-hidden="true"><div class="bthumb" id="bthumb"></div></div>
 
 <nav id="nav"><div class="wrap">
   <a href="#top" class="logo">Chirag Sharma</a>
@@ -632,6 +682,32 @@ body.growing{user-select:none}
       </g>
       </g>
     </g>
+    <g class="side">
+      <!-- far arm and leg: drawn first, so they sit behind the body and the stalk; only the paw and foot peek out past the bamboo -->
+      <g class="sarm back"><path d="M30 58 Q50 50 74 55" stroke="#34343a" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="74" cy="55" r="5" fill="#34343a"/></g>
+      <g class="sleg back"><path d="M32 84 Q50 97 73 88" stroke="#34343a" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+      <ellipse cx="44" cy="66" rx="21" ry="20" fill="#fff" stroke="#1f1f23" stroke-width="1.6"/>
+      <ellipse cx="42" cy="70" rx="12" ry="12" fill="#f4f1ea"/>
+      <g class="spole">
+        <rect x="57" y="8" width="11" height="86" rx="5" fill="#6cb84f"/><rect x="59" y="9" width="3" height="84" rx="1.5" fill="#93d377"/>
+        <rect x="56" y="30" width="13" height="3" rx="1.5" fill="#3f8a2e"/><rect x="56" y="60" width="13" height="3" rx="1.5" fill="#3f8a2e"/>
+        <path d="M68 31 q9 -4 13 -12 q-9 2 -13 12Z" fill="#7cc35f"/>
+      </g>
+      <g class="shead"><g transform="rotate(9 44 36)">
+        <circle cx="24" cy="17" r="8.5" fill="#1f1f23"/><circle cx="64" cy="17" r="8.5" fill="#1f1f23"/>
+        <circle cx="24" cy="17" r="3.8" fill="#3a3a40"/><circle cx="64" cy="17" r="3.8" fill="#3a3a40"/>
+        <ellipse cx="44" cy="36" rx="25" ry="21" fill="#fff" stroke="#1f1f23" stroke-width="1.6"/>
+        <ellipse cx="35" cy="37" rx="6.5" ry="8.5" fill="#1f1f23" transform="rotate(28 35 37)"/>
+        <ellipse cx="53" cy="37" rx="6.5" ry="8.5" fill="#1f1f23" transform="rotate(-28 53 37)"/>
+        <g class="seye"><circle cx="36" cy="36" r="3.3" fill="#fff"/><circle cx="52" cy="36" r="3.3" fill="#fff"/><circle cx="36.6" cy="36.4" r="1.9" fill="#1f1f23"/><circle cx="52.6" cy="36.4" r="1.9" fill="#1f1f23"/></g>
+        <g class="seye-happy" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M32.8 37.5 q3.2 -4 6.4 0"/><path d="M48.8 37.5 q3.2 -4 6.4 0"/></g>
+        <circle cx="27" cy="46" r="3.6" fill="#ff8fa3" opacity=".7"/><circle cx="61" cy="46" r="3.6" fill="#ff8fa3" opacity=".7"/>
+        <ellipse cx="44" cy="44.5" rx="3" ry="2.1" fill="#1f1f23"/>
+        <path d="M41 48.5 q1.5 2 3 0 q1.5 2 3 0" fill="none" stroke="#1f1f23" stroke-width="1.2" stroke-linecap="round"/>
+      </g></g>
+      <g class="sarm front"><path d="M30 72 Q48 66 71 70" stroke="#1f1f23" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="71" cy="70" r="5" fill="#2b2b30"/></g>
+      <g class="sleg front"><path d="M38 88 Q52 98 70 92" stroke="#1f1f23" stroke-width="10.5" fill="none" stroke-linecap="round"/></g>
+    </g>
     <g class="zzz"><text x="70" y="18">z</text><text x="77" y="12">z</text><text x="84" y="6">Z</text></g>
   </svg></div>
 </div>
@@ -760,6 +836,22 @@ function startReveals(){document.querySelectorAll('.reveal').forEach(el=>io.obse
   if(document.readyState==='complete')finish();else addEventListener('load',finish,{once:true});
   setTimeout(finish,3000);
 })();
+// ---------- bamboo-stick scrollbar ----------
+(()=>{
+  const track=document.getElementById('bscroll'), thumb=document.getElementById('bthumb');
+  const geom=()=>{const H=document.documentElement.scrollHeight-innerHeight, T=track.clientHeight, th=Math.max(56,Math.min(T,T*innerHeight/document.documentElement.scrollHeight));return {H,T,th}};
+  function place(){const {H,T,th}=geom();track.style.display=H>4?'':'none';thumb.style.height=th+'px';thumb.style.transform=`translateY(${H>0?(T-th)*scrollY/H:0}px)`}
+  addEventListener('scroll',place,{passive:true});addEventListener('resize',place);new ResizeObserver(place).observe(document.body);place();
+  // drag the stalk
+  let drag=null;
+  thumb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();thumb.setPointerCapture(e.pointerId);drag={y:e.clientY,s:scrollY};thumb.classList.add('drag');dispatchEvent(new CustomEvent('bamboo-grab'));document.documentElement.style.scrollBehavior='auto'});
+  thumb.addEventListener('pointermove',e=>{if(!drag)return;const {H,T,th}=geom();scrollTo(0,drag.s+(e.clientY-drag.y)*H/Math.max(1,T-th))});
+  const end=()=>{if(!drag)return;drag=null;thumb.classList.remove('drag');dispatchEvent(new CustomEvent('bamboo-release'));document.documentElement.style.scrollBehavior=''};
+  thumb.addEventListener('pointerup',end);thumb.addEventListener('pointercancel',end);
+  // click the track to jump there
+  track.addEventListener('pointerdown',e=>{if(e.target!==track)return;const {H,T,th}=geom(),r=track.getBoundingClientRect();scrollTo({top:Math.max(0,Math.min(1,(e.clientY-r.top-th/2)/Math.max(1,T-th)))*H,behavior:reduce?'auto':'smooth'})});
+})();
+
 // ---------- bamboo-forest background ----------
 (()=>{
   const sc=document.getElementById('scene');
@@ -840,7 +932,7 @@ function startReveals(){document.querySelectorAll('.reveal').forEach(el=>io.obse
   let fall=null; // bamboo currently falling through the air
   const underX=cx=>Math.max(0,Math.min(maxX(),cx-W()/2)); // panda position that puts it right under screen x = cx
   document.addEventListener('pointerdown',e=>{
-    if(!on||e.button!==0||e.target.closest('a,button,input,label,dialog,.pcard,#panda'))return;
+    if(!on||e.button!==0||e.target.closest('a,button,input,label,dialog,.pcard,#panda,#bscroll'))return;
     wake(true);
     if(mode==='eat'){say('Still munching! 😋',1200);return}
     if(mode==='kungfu'){say('Hold on, training! 🥋',1200);return}
@@ -870,7 +962,21 @@ function startReveals(){document.querySelectorAll('.reveal').forEach(el=>io.obse
     setTimeout(()=>{pd.classList.remove('eating');mode='busy';emote('happy',1500);hearts(Math.round(1+1.6*s));say(s>2.4?'Best. Snack. Ever. 💕':'Yum! Thank you 💕',1700);setTimeout(()=>afterMeal(s),1500)},dur);
   }
   // after a meal the panda does something random: kung fu, a food-coma nap, goofing around, or a stroll
-  let napUntil=0;
+  let napUntil=0, py=0, nextBored=performance.now()+12000, clingUntil=0;
+  const CLIMB=['climb','cling','slide'];
+  let hugging=false;
+  addEventListener('bamboo-grab',()=>{
+    if(!on||mode==='eat'||mode==='kungfu'||mode==='busy')return;
+    wake(true);if(mode==='sleep'){pd.classList.remove('sleeping')}
+    hugging=true;pd.classList.add('happy');pd.classList.remove('wave','sliding','rolling');
+    if(mode==='cling'||mode==='climb'){pd.classList.remove('climbing');pd.classList.add('cling');mode='cling';clingUntil=Infinity}
+    else{mode='toPole';target=poleX();say('Wait for me! 🏃',1200)}
+  });
+  addEventListener('bamboo-release',()=>{if(!hugging)return;hugging=false;pd.classList.remove('happy');if(mode==='cling')clingUntil=performance.now()+1600;});
+  const poleX=()=>Math.max(0,innerWidth-12-W()*.625);
+  const canClimb=()=>{const b=document.getElementById('bscroll');return b&&getComputedStyle(b).display!=='none'};
+  // how high to climb: paws level with the bamboo stalk (at least partway up the pole)
+  const climbGoal=()=>{const r=document.getElementById('bthumb').getBoundingClientRect(),pw=W();return Math.max(130,Math.min(innerHeight-pw-80,innerHeight-pw*.36-(r.top+r.height/2)))};
   function afterMeal(s){
     const r=Math.random();
     if(r<.36)return kungfu(s);
@@ -961,16 +1067,26 @@ function startReveals(){document.querySelectorAll('.reveal').forEach(el=>io.obse
       if((mode==='wander'||mode==='chase')&&t-lastAct>16000&&!near){mode='sleep';pd.classList.remove('walking','happy','wave','ready');pd.classList.add('sleeping');pd.style.setProperty('--lean','0deg')}
       if(mode==='wander'&&!reduce&&t>nextWander){target=Math.random()*maxX();nextWander=t+5000+Math.random()*6000}
 
-      if(mode==='wander'||mode==='chase'||mode==='run'||mode==='roll'){
-        const dx=target-x, sp=mode==='wander'?1.1:mode==='run'?6:mode==='roll'?2.6:3.5;
+      if(mode==='wander'||mode==='chase'||mode==='run'||mode==='roll'||mode==='toPole'){
+        const dx=target-x, sp=mode==='wander'?1.1:mode==='run'?6:mode==='roll'?2.6:mode==='toPole'?(hugging?5.5:2.2):3.5;
         if(Math.abs(dx)>2&&mode==='roll'){x+=Math.sign(dx)*Math.min(sp,Math.abs(dx))}
         else if(Math.abs(dx)>2){x+=Math.sign(dx)*Math.min(sp,Math.abs(dx));pd.classList.add('walking');pd.classList.toggle('running',mode!=='wander');pd.classList.remove('ready');pd.style.setProperty('--lean',(Math.sign(dx)*(mode==='wander'?4:9))+'deg')}
         else{pd.classList.remove('walking','running');pd.style.setProperty('--lean','0deg');
           if(mode==='run')pd.classList.add('ready'); // arms up, waiting under the bamboo
+          if(mode==='toPole'){mode='climb';pd.classList.add('climbing');say(['Climbing time! 🧗','Up the bamboo I go! 🎋','Let’s get a better view 👀'][Math.floor(Math.random()*3)],1800)}
           if(mode==='roll'){pd.classList.remove('rolling');mode='busy';emote('happy',1400);say('Dizzy… 😵‍💫',1500);setTimeout(()=>{mode='wander';nextWander=performance.now()+2500},1500)}
           if(mode==='chase'){const s=bamboo?bamboo.size:1;if(bamboo){bamboo.remove();bamboo=null}eat(s)}}
       }
-      pd.style.transform=`translateX(${x}px)`;
+      // bored (no interaction for a while)? sometimes go climb the bamboo scrollbar
+      if(mode==='wander'&&!near&&!reduce&&t-lastAct>8000&&t>nextBored){nextBored=t+18000+Math.random()*10000;
+        if(canClimb()&&Math.random()<.65){mode='toPole';target=poleX();pd.classList.remove('wave');say('So bored… 🥱',1500)}}
+      if(mode==='climb'){x=poleX();const g=climbGoal();if(py<g-1)py+=hugging?5:1.4;else{mode='cling';clingUntil=hugging?Infinity:t+5000+Math.random()*4000;if(hugging){pd.classList.remove('climbing');pd.classList.add('cling');say('Bamboo hug! 🤗🎋',2200)}else{pd.classList.remove('climbing');pd.classList.add('cling');
+          say(['Nice view from up here! 😎','Hanging out 🎋','Scroll and I’ll ride along! 🎢'][Math.floor(Math.random()*3)],2600)}}}
+      else if(mode==='cling'){x=poleX();py+=(climbGoal()-py)*(hugging?.35:.15); // ride the stalk when the page scrolls
+        if(t>clingUntil){mode='slide';pd.classList.remove('cling');pd.classList.add('sliding');say('Wheee! 🛝',1400)}}
+      else if(mode==='slide'){py-=7;if(py<=0){py=0;pd.classList.remove('sliding');mode='wander';lastAct=t;nextWander=t+2500;emote('jump',850)}}
+      else if(py>0){py=Math.max(0,py-10);pd.classList.remove('climbing','cling','sliding')} // interrupted (e.g. fed): drop down
+      pd.style.transform=`translate(${x}px,${-py}px)`;
     }
     requestAnimationFrame(loop);
   }
