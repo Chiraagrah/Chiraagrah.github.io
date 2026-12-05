@@ -85,11 +85,48 @@ section{padding:88px 0 0}
 .eyebrow{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
 h2{font-size:clamp(26px,3.4vw,32px);letter-spacing:-.025em;line-height:1.2;font-weight:700}
 .sub{color:var(--muted);max-width:620px;margin:8px 0 32px}
-.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
+/* scroll reveals: keyframe animations (so they don't fight the cards' hover transitions), staggered via --d */
+.reveal,.intro{opacity:0}
+.reveal.in,body.loaded .intro{opacity:1;animation:rise 1.15s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0ms)}
+.card.reveal.in,.stats.reveal.in{animation-name:pop}
+.titem.reveal.in{animation-name:slideL}
+@keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(5px)}}
+@keyframes pop{from{opacity:0;transform:translateY(28px) scale(.96)}}
+@keyframes slideL{from{opacity:0;transform:translateX(-28px)}}
+.skill.in .tags span{animation:tagpop .65s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--d,0ms) + 350ms + var(--j,0) * 50ms)}
+@keyframes tagpop{from{opacity:0;transform:scale(.6) translateY(6px)}}
+
+/* loading screen */
+#loader{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--bg);transition:opacity .55s ease,visibility .55s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .ld{text-align:center;transition:transform .55s ease}
+#loader.done .ld{transform:scale(.92) translateY(-10px)}
+.ld-panda{width:92px;height:auto;display:block;margin:0 auto;animation:ldbounce .9s cubic-bezier(.4,0,.6,1) infinite}
+@keyframes ldbounce{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-14px) scale(.97,1.03)}90%{transform:translateY(0) scale(1.05,.95)}}
+.ld-panda .lid{transform-box:fill-box;transform-origin:center;animation:blinkEye 2.6s infinite}
+@keyframes blinkEye{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+.ld-bar{width:150px;height:9px;border-radius:99px;background:var(--line);overflow:hidden;margin:20px auto 12px}
+.ld-bar i{display:block;height:100%;width:0;border-radius:inherit;background:repeating-linear-gradient(90deg,#6cb84f 0 20px,#3f8a2e 20px 22px);animation:ldfill .95s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes ldfill{to{width:100%}}
+.ld-txt{font:500 12.5px var(--mono);color:var(--muted)}
+.ld-txt::after{content:"";animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;transition:border-color .2s,box-shadow .2s,transform .2s}
 .card:hover{border-color:var(--line2);box-shadow:var(--shadow)}
+
+/* light mode: frosted-glass tiles over the sunny grove */
+[data-theme=light] .card,[data-theme=light] .stats{
+  background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.34));
+  border-color:rgba(255,255,255,.8);
+  backdrop-filter:blur(8px) saturate(170%);-webkit-backdrop-filter:blur(8px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(40,70,40,.07),0 10px 30px -14px rgba(50,90,50,.22)}
+[data-theme=light] .card:hover{box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(40,70,40,.1),0 16px 36px -14px rgba(50,90,50,.3)}
+[data-theme=light] .stat{border-color:rgba(40,70,40,.08)}
+[data-theme=light] .tags span,[data-theme=light] .icon{background:rgba(255,255,255,.55);border-color:rgba(40,70,40,.09)}
+[data-theme=light] .chip,[data-theme=light] .search input,[data-theme=light] .btn:not(.primary),[data-theme=light] .iconbtn,[data-theme=light] .pill{background:rgba(255,255,255,.55);border-color:rgba(40,70,40,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+[data-theme=light] .chip.on{background:var(--text)}
+[data-theme=light] dialog{background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%)}
 
 /* dark mode: frosted-glass tiles over the bamboo grove */
 [data-theme=dark] .card,[data-theme=dark] .stats,[data-theme=dark] dialog{
@@ -130,8 +167,9 @@ h2{font-size:clamp(26px,3.4vw,32px);letter-spacing:-.025em;line-height:1.2;font-
 .search input:focus{outline:none;border-color:var(--accent)}
 .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.pcard{padding:22px;display:flex;flex-direction:column;cursor:pointer;animation:fade .35s ease both}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.pcard{padding:22px;display:flex;flex-direction:column;cursor:pointer;animation:fade .85s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes fade{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.grid:not(.in) .pcard{opacity:0;animation-play-state:paused}
 .pcard:hover{transform:translateY(-2px)}
 .ptop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
 .icon{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-size:18px;background:var(--bg);border:1px solid var(--line)}
@@ -160,8 +198,11 @@ dialog .close{position:absolute;top:16px;right:16px}
 dialog .cta{margin-top:20px}
 
 /* experience */
-.timeline{border-left:1px solid var(--line);margin-left:6px}
-.titem{position:relative;padding:0 0 30px 28px}
+.timeline{position:relative;margin-left:6px}
+.timeline::before,.timeline::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line)}
+.timeline::after{width:2px;left:-.5px;background:var(--accent);transform-origin:top;transform:scaleY(var(--p,0));border-radius:2px}
+.titem{position:relative;z-index:1;padding:0 0 30px 28px}
+.titem.passed::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 .titem:last-child{padding-bottom:0}
 .titem::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--surface);border:2px solid var(--line2);transition:border-color .2s,background .2s}
 .titem:hover::before{border-color:var(--accent);background:var(--accent)}
@@ -224,7 +265,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:36px 0 44px}
 .scene .moon{display:none;background:radial-gradient(circle at 36% 34%,#fbf7e4,#d8d2b3 70%);opacity:.5;box-shadow:0 0 70px 14px rgba(250,245,220,.10)}
 [data-theme=dark] .scene .moon{display:block}[data-theme=dark] .scene .sun{display:none}
 .scene .grove{position:absolute;bottom:0;width:230px;height:100%;color:var(--grove);opacity:var(--grove-o)}
-.scene .grove.l{left:-24px}.scene .grove.r{right:-24px;transform:scaleX(-1)}
+.scene .grove.l{left:-24px;transform:translateY(var(--py,0px))}.scene .grove.r{right:-24px;transform:translateY(var(--py,0px)) scaleX(-1)}
+.scene .sun,.scene .moon{translate:0 calc(var(--py,0px) * -1.6)}
 .scene .grove svg{transform-origin:50% 100%;animation:sway 9s ease-in-out infinite alternate}
 .scene .grove.r svg{animation-duration:11s}
 @keyframes sway{from{transform:skewX(-1.2deg)}to{transform:skewX(1.2deg)}}
@@ -244,7 +286,11 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:36px 0 44px}
 .panda svg{width:100%;height:100%;overflow:visible;display:block}
 .panda svg g{transform-box:fill-box;transform-origin:center}
 .panda .shadow{fill:rgba(0,0,0,.13)}
-[data-theme=dark] .panda .shadow{fill:rgba(0,0,0,.45)}.panda .armL{transform-origin:70% 15%}.panda .armR{transform-origin:30% 15%}
+[data-theme=dark] .panda .shadow{fill:rgba(0,0,0,.45)}[data-theme=dark] .panda .armL>ellipse,[data-theme=dark] .panda .armR>ellipse{stroke:rgba(255,255,255,.55);stroke-width:1}
+.panda .arms-front{display:none}
+.panda:is(.ready,.kf-crane,.stretch,.wave,.dance,.kf-chop,.kf-punch) .arms-front{display:block}
+.panda:is(.ready,.kf-crane,.stretch,.wave,.dance,.kf-chop,.kf-punch) .arms-back{display:none}
+.panda .armL{transform-origin:70% 15%}.panda .armR{transform-origin:30% 15%}
 .panda .eyes-closed,.panda .eyes-happy,.panda .zzz,.panda .held,.panda .munch{display:none}
 .panda .blush{opacity:.35;transition:opacity .3s}
 .panda.walking .legL{animation:step .34s ease-in-out infinite}
@@ -253,13 +299,65 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:36px 0 44px}
 @keyframes step{50%{transform:translateY(-4px)}}
 @keyframes bob{50%{transform:translateY(-1.5px)}}
 .panda.running .legL{animation-duration:.2s}.panda.running .legR{animation-duration:.2s;animation-delay:.1s}.panda.running .bodyg{animation-duration:.2s}
-.panda.ready .armL{transform:rotate(145deg);transition:transform .15s}
-.panda.ready .armR{transform:rotate(-145deg);transition:transform .15s}
+.panda.ready .armL{transform:translate(-13px,-12px) rotate(140deg) scaleY(1.12);transition:transform .15s}
+.panda.ready .armR{transform:translate(13px,-12px) rotate(-140deg) scaleY(1.12);transition:transform .15s}
 .panda.ready .head{transform:translateY(-1.5px)}
 .panda.ready .blush{opacity:.8}
+.panda .brows,.panda .headband{display:none}
+.panda.kungfu .brows,.panda.kungfu .headband{display:block}
+.panda.kungfu .tails{transform-origin:0 50%;animation:flap .25s ease-in-out infinite alternate}
+@keyframes flap{to{transform:rotate(-14deg) scaleX(1.1)}}
+.panda .legL,.panda .legR{transform-origin:50% 10%}
+/* high kick */
+.panda.kf-kick .legR{animation:kfkick 1.2s ease-in-out}
+.panda.kf-kick .inner{animation:kflean 1.2s ease-in-out}
+@keyframes kfkick{30%,62%{transform:translate(6px,-12px) rotate(-80deg)}}
+@keyframes kflean{30%,62%{transform:rotate(-12deg) translateX(-4px)}}
+/* double punch */
+.panda.kf-punch .armR{animation:kfpunchR 1.2s ease-in-out}
+.panda.kf-punch .armL{animation:kfpunchL 1.2s ease-in-out}
+@keyframes kfpunchR{15%,30%{transform:rotate(-95deg) translateY(-3px)}45%{transform:none}}
+@keyframes kfpunchL{45%{transform:none}60%,75%{transform:rotate(95deg) translateY(-3px)}}
+/* spinning jump kick */
+.panda.kf-spin .inner{animation:kfspin 1.3s cubic-bezier(.3,.6,.4,1)}
+.panda.kf-spin .legR{animation:kfkick 1.3s ease-in-out}
+@keyframes kfspin{0%{transform:none}15%{transform:translateY(3px) scale(1.06,.92)}50%{transform:translateY(-34px) rotate(200deg)}85%{transform:translateY(0) rotate(360deg)}100%{transform:rotate(360deg)}}
+/* backflip */
+.panda.kf-flip .inner{animation:kfflip 1.35s cubic-bezier(.3,.6,.4,1)}
+@keyframes kfflip{0%{transform:none}18%{transform:translateY(4px) scale(1.06,.9)}60%{transform:translateY(-52px) rotate(-300deg)}88%{transform:translateY(0) rotate(-360deg) scale(1.05,.95)}100%{transform:rotate(-360deg)}}
+/* crane stance */
+.panda.kf-crane .legL{transform:translate(-2px,-12px) rotate(35deg);transition:transform .2s}
+.panda.kf-crane .armL{transform:translate(-13px,-12px) rotate(140deg) scaleY(1.12);transition:transform .2s}
+.panda.kf-crane .armR{transform:translate(13px,-12px) rotate(-140deg) scaleY(1.12);transition:transform .2s}
+.panda.kf-crane .inner{animation:kfwobble 2s ease-in-out}
+@keyframes kfwobble{25%{transform:rotate(-5deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-3deg)}}
+/* karate chop */
+.panda.kf-chop .armR{animation:kfchop 1.05s cubic-bezier(.5,0,.3,1)}
+.panda.kf-chop .inner{animation:kfdip 1.05s ease-in-out}
+@keyframes kfchop{0%{transform:none}35%{transform:rotate(-165deg)}55%,75%{transform:rotate(-40deg)}}
+@keyframes kfdip{55%,75%{transform:translateY(3px) scale(1.04,.96)}}
+.panda.dance .inner{animation:dance .7s ease-in-out infinite}
+.panda.dance .armL{animation:danceL .7s ease-in-out infinite}
+.panda.dance .armR{animation:danceR .7s ease-in-out infinite}
+@keyframes dance{0%,100%{transform:rotate(-9deg) translateY(0)}25%{transform:rotate(0) translateY(-8px)}50%{transform:rotate(9deg) translateY(0)}75%{transform:rotate(0) translateY(-8px)}}
+@keyframes danceL{0%,100%{transform:translate(-13px,-12px) rotate(140deg) scaleY(1.12)}50%{transform:rotate(60deg)}}
+@keyframes danceR{0%,100%{transform:rotate(-60deg)}50%{transform:translate(13px,-12px) rotate(-140deg) scaleY(1.12)}}
+.panda.belly .armL{animation:patL .45s ease-in-out infinite alternate}
+.panda.belly .armR{animation:patR .45s ease-in-out infinite alternate .2s}
+.panda.belly .bodyg{animation:bob .9s ease-in-out infinite}
+@keyframes patL{from{transform:rotate(-35deg)}to{transform:rotate(-55deg) translateY(-2px)}}
+@keyframes patR{from{transform:rotate(35deg)}to{transform:rotate(55deg) translateY(-2px)}}
+.panda.rolling .inner{animation:rollspin .75s linear infinite}
+@keyframes rollspin{from{transform:translateY(-6px) rotate(0)}to{transform:translateY(-6px) rotate(calc(var(--rdir,1) * 360deg))}}
+.panda.stretch .armL{transform:translate(-8px,-9px) rotate(145deg);transition:transform .5s}
+.panda.stretch .armR{transform:translate(8px,-9px) rotate(-145deg);transition:transform .5s}
+.panda.stretch .inner{transform:scale(.96,1.08);transition:transform .5s}
+.panda.stretch .eyes-open{display:none}.panda.stretch .eyes-closed{display:block}
+.spark{position:fixed;z-index:46;pointer-events:none;font-size:18px;animation:spark .8s ease-out forwards}
+@keyframes spark{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
 .panda.happy .eyes-open{display:none}.panda.happy .eyes-happy{display:block}.panda.happy .blush{opacity:.8}
 .panda.wave .armR{animation:wave .5s ease-in-out infinite alternate}
-@keyframes wave{from{transform:rotate(-20deg)}to{transform:rotate(-150deg)}}
+@keyframes wave{from{transform:rotate(-20deg)}to{transform:translate(13px,-12px) rotate(-140deg) scaleY(1.12)}}
 .panda.sleeping .eyes-open,.panda.sleeping .eyes-happy{display:none}
 .panda.sleeping .eyes-closed,.panda.sleeping .zzz{display:block}
 .panda.sleeping .head{transform:rotate(-8deg) translateY(3px);transition:transform .6s}
@@ -273,10 +371,10 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:36px 0 44px}
 .panda.eating .munch{animation:munch .22s ease-in-out infinite alternate}
 .panda.eating .armR{transform:rotate(-55deg)}
 @keyframes munch{to{transform:scaleY(.3)}}
-.panda.jump .inner{animation:jump .6s cubic-bezier(.3,1.6,.5,1)}
+.panda.jump .inner{animation:jump .85s cubic-bezier(.3,1.6,.5,1)}
 @keyframes jump{40%{transform:translateY(-42px) rotate(-6deg)}70%{transform:translateY(0) scale(1.08,.92)}}
-.panda .bubble{position:absolute;bottom:calc(100% - 4px);left:50%;transform:translate(-50%,6px) scale(.9);background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow);font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
-.panda .bubble::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--surface)}
+.panda .bubble{position:absolute;bottom:calc(100% - 4px);left:var(--bx,50%);transform:translate(-50%,6px) scale(.9);background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow);font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.panda .bubble::after{content:"";position:absolute;top:100%;left:var(--ax,50%);margin-left:-5px;border:5px solid transparent;border-top-color:var(--surface)}
 .panda .bubble.show{opacity:1;transform:translate(-50%,0) scale(1)}
 .bamboo{position:fixed;top:0;left:0;z-index:44;width:28px;height:46px;pointer-events:none}
 .bamboo svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
@@ -307,11 +405,31 @@ body.growing{user-select:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none}
+  .reveal,.intro{opacity:1;transform:none}
+  .grid:not(.in) .pcard{opacity:1}
+  #loader{display:none}
 }
 </style>
 </head>
 <body>
+<div id="loader" aria-hidden="true"><div class="ld">
+  <svg class="ld-panda" viewBox="0 0 100 82">
+    <circle cx="24" cy="18" r="12" fill="#1f1f23"/><circle cx="76" cy="18" r="12" fill="#1f1f23"/>
+    <circle cx="24" cy="18" r="5.5" fill="#3a3a40"/><circle cx="76" cy="18" r="5.5" fill="#3a3a40"/>
+    <ellipse cx="50" cy="46" rx="36" ry="31" fill="#fff" stroke="#1f1f23" stroke-width="2"/>
+    <ellipse cx="35" cy="47" rx="9.5" ry="12" fill="#1f1f23" transform="rotate(28 35 47)"/>
+    <ellipse cx="65" cy="47" rx="9.5" ry="12" fill="#1f1f23" transform="rotate(-28 65 47)"/>
+    <circle cx="37" cy="46" r="4.6" fill="#fff"/><circle cx="63" cy="46" r="4.6" fill="#fff"/>
+    <circle cx="37.5" cy="46.5" r="2.7" fill="#1f1f23"/><circle cx="63.5" cy="46.5" r="2.7" fill="#1f1f23"/>
+    <rect class="lid" x="31" y="40" width="12" height="12" rx="6" fill="#1f1f23"/><rect class="lid" x="57" y="40" width="12" height="12" rx="6" fill="#1f1f23"/>
+    <circle cx="24" cy="59" r="4.6" fill="#ff8fa3" opacity=".55"/><circle cx="76" cy="59" r="4.6" fill="#ff8fa3" opacity=".55"/>
+    <ellipse cx="50" cy="57" rx="4.2" ry="2.9" fill="#1f1f23"/>
+    <path d="M45.5 62 q2.2 3 4.5 0 q2.3 3 4.5 0" fill="none" stroke="#1f1f23" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>
+  <div class="ld-bar"><i></i></div>
+  <div class="ld-txt">Growing bamboo</div>
+</div></div>
+<noscript><style>#loader{display:none}.reveal,.intro{opacity:1}</style></noscript>
 <div class="scene" id="scene" aria-hidden="true"><div class="haze"></div><div class="sun"></div><div class="moon"></div><div class="grove l"></div><div class="grove r"></div><div class="ground"></div></div>
 <div class="progress" id="progress"></div>
 
@@ -331,11 +449,11 @@ body.growing{user-select:none}
 </div></nav>
 
 <header id="top"><div class="wrap">
-  <div class="pill"><i></i>M.S. CS @ NJIT · 4.0 GPA · Open to 2027 roles</div>
-  <h1>Hi, I'm<br><span class="name">Chirag Sharma.</span></h1>
-  <div class="role">&gt; I build <span class="typed" id="typed"></span><span class="caret"></span></div>
-  <p class="lede">IEEE-published AI researcher and software engineer. I research how RAG systems break, fine-tune LLMs, and ship real-time production software, from C++ thread pools to live trading dashboards.</p>
-  <div class="cta">
+  <div class="pill intro" style="--d:0ms"><i></i>M.S. CS @ NJIT · 4.0 GPA · Open to 2027 roles</div>
+  <h1 class="intro" style="--d:160ms">Hi, I'm<br><span class="name">Chirag Sharma.</span></h1>
+  <div class="role intro" style="--d:330ms">&gt; I build <span class="typed" id="typed"></span><span class="caret"></span></div>
+  <p class="lede intro" style="--d:480ms">IEEE-published AI researcher and software engineer. I research how RAG systems break, fine-tune LLMs, and ship real-time production software, from C++ thread pools to live trading dashboards.</p>
+  <div class="cta intro" style="--d:620ms">
     <a class="btn primary" href="#projects">See my work →</a>
     <a class="btn" href="https://github.com/Chiraagrah" target="_blank" rel="noopener">GitHub</a>
     <a class="btn" href="https://www.linkedin.com/in/chirag-sharma-9b72b4268/" target="_blank" rel="noopener">LinkedIn</a>
@@ -481,10 +599,12 @@ body.growing{user-select:none}
     <g class="bodyg">
       <ellipse cx="50" cy="72" rx="24" ry="19" fill="#fff" stroke="#1f1f23" stroke-width="1.6"/>
       <ellipse cx="50" cy="75" rx="13" ry="11" fill="#f4f1ea"/>
+      <g class="arms-back">
       <g class="armL"><ellipse cx="29" cy="70" rx="7" ry="11.5" fill="#1f1f23" transform="rotate(22 29 70)"/></g>
       <g class="armR">
         <ellipse cx="71" cy="70" rx="7" ry="11.5" fill="#1f1f23" transform="rotate(-22 71 70)"/>
         <g class="held"><rect x="70" y="50" width="4" height="26" rx="2" fill="#5fa84a" transform="rotate(12 72 63)"/><rect x="70" y="58" width="4" height="1.6" fill="#3f7d31" transform="rotate(12 72 63)"/><path d="M75 52 q8 -5 12 -2 q-6 4 -12 2Z" fill="#7cc35f"/></g>
+      </g>
       </g>
       <g class="head">
         <circle cx="29" cy="25" r="9.5" fill="#1f1f23"/><circle cx="71" cy="25" r="9.5" fill="#1f1f23"/>
@@ -502,6 +622,14 @@ body.growing{user-select:none}
         <ellipse cx="50" cy="52.5" rx="3.4" ry="2.3" fill="#1f1f23"/>
         <path class="mouth" d="M46.5 56 q1.8 2.4 3.5 0 q1.7 2.4 3.5 0" fill="none" stroke="#1f1f23" stroke-width="1.3" stroke-linecap="round"/>
         <ellipse class="munch" cx="50" cy="57.5" rx="2.6" ry="2" fill="#c2455d"/>
+        <g class="brows" stroke="#1f1f23" stroke-width="2.2" stroke-linecap="round"><path d="M33 33.5 l8 3"/><path d="M67 33.5 l-8 3"/></g>
+        <g class="headband"><rect x="26" y="25.5" width="48" height="5.5" rx="2.5" fill="#e5484d"/><g class="tails" fill="#e5484d"><path d="M72 27 q10 -4 16 1 q-8 1 -15 2Z"/><path d="M72 29.5 q9 2 13 9 q-7 -3 -13 -6Z"/></g></g>
+      </g>
+      <g class="arms-front">
+      <g class="armL"><ellipse cx="29" cy="70" rx="7" ry="11.5" fill="#1f1f23" transform="rotate(22 29 70)"/></g>
+      <g class="armR">
+        <ellipse cx="71" cy="70" rx="7" ry="11.5" fill="#1f1f23" transform="rotate(-22 71 70)"/>
+      </g>
       </g>
     </g>
     <g class="zzz"><text x="70" y="18">z</text><text x="77" y="12">z</text><text x="84" y="6">Z</text></g>
@@ -556,7 +684,7 @@ function render(){
   if(!list.length)grid.innerHTML='<div class="empty">No projects match that search.</div>';
   shown.forEach((p,idx)=>{
     const el=document.createElement('article');
-    el.className='card pcard';el.tabIndex=0;el.style.animationDelay=(idx*30)+'ms';
+    el.className='card pcard';el.tabIndex=0;el.style.animationDelay=(idx*100)+'ms';
     el.innerHTML=`<div class="ptop"><div class="icon">${p.i}</div><div class="plinks">${linksOf(p)}</div></div><h3>${esc(p.t)}${p.f?'<span class="feat-badge">Featured</span>':''}</h3><p>${esc(p.d)}</p><div class="metric">${esc(p.m)}</div><div class="tags">${p.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
     el.addEventListener('click',e=>{if(!e.target.closest('a'))openModal(p)});
     el.addEventListener('keydown',e=>{if(e.key==='Enter')openModal(p)});
@@ -579,7 +707,7 @@ document.getElementById('closeModal').onclick=()=>modal.close();
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
 
 const S={'Languages':['Python','C++17','Java','SQL','TypeScript','JavaScript','Dart','PHP','MQL5'],'AI & LLMs':['PyTorch','HuggingFace','QLoRA / LoRA','RAG','GRPO','vLLM','FAISS','Claude API','TensorFlow','scikit-learn','XGBoost','OpenCV'],'Systems & Infra':['Docker','AWS EC2','CI/CD','Hadoop','Slurm HPC','Linux','CUDA','Multithreading','WebSocket'],'Backend':['FastAPI','Flask','REST','JWT','Firebase','PostgreSQL','MySQL','NoSQL'],'Frontend':['React','D3.js','Next.js','Flutter','Streamlit','HTML / CSS'],'Research':['Surrogate modeling','Sensitivity analysis','A/B testing','Adversarial ML','Ablation studies']};
-document.getElementById('skillsGrid').innerHTML=Object.entries(S).map(([k,v])=>`<div class="card skill reveal"><h4>${k}</h4><div class="tags">${v.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+document.getElementById('skillsGrid').innerHTML=Object.entries(S).map(([k,v])=>`<div class="card skill reveal"><h4>${k}</h4><div class="tags">${v.map((x,j)=>`<span style="--j:${j}">${x}</span>`).join('')}</div></div>`).join('');
 const words=['RAG','LLM agents','C++ servers','knowledge graphs','AI security','real-time pipelines','computer vision','neural surrogates'];
 document.getElementById('focus').innerHTML=words.map(w=>`<span>${w}</span>`).join('');
 
@@ -604,6 +732,10 @@ function onScroll(){
   nav.classList.toggle('scrolled',y>10);
   bar.style.width=(h>0?y/h*100:0)+'%';
   toTop.classList.toggle('show',y>700);
+  // timeline fills in as you scroll past it; dots light up
+  const tl=document.querySelector('.timeline');if(tl){const r=tl.getBoundingClientRect(),line=innerHeight*.6;tl.style.setProperty('--p',Math.max(0,Math.min(1,(line-r.top)/r.height)).toFixed(3));tl.querySelectorAll('.titem').forEach(it=>it.classList.toggle('passed',it.getBoundingClientRect().top+10<line))}
+  // gentle parallax on the bamboo grove and sun/moon
+  if(!reduce)document.getElementById('scene').style.setProperty('--py',Math.min(y*.04,60).toFixed(1)+'px');
   let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)cur=i});
   if(innerHeight+y>=document.documentElement.scrollHeight-4)cur=secs.length-1;
   navLinks.forEach((a,i)=>a.classList.toggle('active',i===cur));
@@ -612,8 +744,22 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 toTop.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 
 // reveal + counters
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// elements that come into view together animate one after another (top-to-bottom, left-to-right)
+const io=new IntersectionObserver(es=>{
+  const vis=es.filter(e=>e.isIntersecting).sort((a,b)=>(a.boundingClientRect.top-b.boundingClientRect.top)||(a.boundingClientRect.left-b.boundingClientRect.left));
+  vis.forEach((e,k)=>{const el=e.target,d=Math.min(k,6)*150;el.style.setProperty('--d',d+'ms');el.classList.add('in');el.querySelectorAll('[data-count]').forEach(c=>setTimeout(()=>count(c),d));io.unobserve(el)});
+},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+const gridIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');gridIO.unobserve(e.target)}}),{threshold:.08});
+function startReveals(){document.querySelectorAll('.reveal').forEach(el=>io.observe(el));gridIO.observe(document.getElementById('grid'))}
+
+// loading screen: show for at least ~1s (so the bamboo bar fills), at most 3s, then play the intro
+(()=>{
+  const loader=document.getElementById('loader'), t0=performance.now();let done=false;
+  function finish(){if(done)return;done=true;
+    setTimeout(()=>{loader.classList.add('done');document.body.classList.add('loaded');startReveals();setTimeout(()=>loader.remove(),700)},Math.max(0,(reduce?0:1000)-(performance.now()-t0)))}
+  if(document.readyState==='complete')finish();else addEventListener('load',finish,{once:true});
+  setTimeout(finish,3000);
+})();
 // ---------- bamboo-forest background ----------
 (()=>{
   const sc=document.getElementById('scene');
@@ -676,10 +822,10 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   function say(t,ms=2600){bub.textContent=t;bub.classList.add('show');clearTimeout(bubT);bubT=setTimeout(()=>bub.classList.remove('show'),ms)}
   function emote(cls,ms){pd.classList.add(cls);clearTimeout(emoteT);emoteT=setTimeout(()=>pd.classList.remove(cls),ms)}
   function hearts(n=3){const r=pd.getBoundingClientRect();for(let i=0;i<n;i++){const h=document.createElement('span');h.className='heart';h.textContent=['❤','💕','✨'][i%3];h.style.left=(r.left+r.width/2-8+(Math.random()*30-15))+'px';h.style.top=(r.top+10)+'px';h.style.setProperty('--hx',(Math.random()*40-20)+'px');h.style.animationDelay=(i*.12)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),1500)}}
-  function wake(){lastAct=performance.now();if(mode==='sleep'){mode='wander';pd.classList.remove('sleeping');say('Huh?! I\'m awake! 😳',1800);emote('jump',600)}}
+  function wake(strong){lastAct=performance.now();if(mode==='sleep'&&!strong&&performance.now()<napUntil)return;if(mode==='sleep'){napUntil=0;mode='wander';pd.classList.remove('sleeping');say('Huh?! I\'m awake! 😳',1800);emote('jump',600)}}
 
   // poke the panda
-  pd.addEventListener('click',e=>{e.stopPropagation();wake();if(mode==='eat')return;
+  pd.addEventListener('click',e=>{e.stopPropagation();const wasAsleep=mode==='sleep';wake(true);if(wasAsleep)return;if(mode==='eat'||mode==='kungfu'||mode==='busy'||mode==='roll')return;
     const lines=['Hi there! 👋','Psst… click a project card!','I run on bamboo & PyTorch 🌿','Hire Chirag! He feeds me well 🐼','Tickles! 😆','Click anywhere to drop me some bamboo!'];
     say(lines[Math.floor(Math.random()*lines.length)]);emote('jump',600);pd.classList.add('happy');setTimeout(()=>pd.classList.remove('happy'),900);hearts(3)});
 
@@ -695,8 +841,10 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   const underX=cx=>Math.max(0,Math.min(maxX(),cx-W()/2)); // panda position that puts it right under screen x = cx
   document.addEventListener('pointerdown',e=>{
     if(!on||e.button!==0||e.target.closest('a,button,input,label,dialog,.pcard,#panda'))return;
-    wake();
+    wake(true);
     if(mode==='eat'){say('Still munching! 😋',1200);return}
+    if(mode==='kungfu'){say('Hold on, training! 🥋',1200);return}
+    if(mode==='busy'||mode==='roll'){say('One sec! 🐼',1000);return}
     if(bamboo){bamboo.remove();bamboo=null}
     if(fall){fall.b.remove();fall=null}
     cancelHold();
@@ -719,7 +867,44 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   function eat(s){
     mode='eat';pd.classList.remove('ready','walking');pd.style.setProperty('--lean','0deg');
     pd.style.setProperty('--hs',(.8+.3*s).toFixed(2));pd.classList.add('eating');const dur=1400+800*s;say(s>2.4?'Nom nom nom nom… 😋':'Nom nom bamboo 😋',dur-200);
-    setTimeout(()=>{pd.classList.remove('eating');mode='wander';nextWander=performance.now()+3000;emote('happy',1200);hearts(Math.round(1+1.6*s));say(s>2.4?'Best. Snack. Ever. 💕':'Yum! Thank you 💕',1800)},dur);
+    setTimeout(()=>{pd.classList.remove('eating');mode='busy';emote('happy',1500);hearts(Math.round(1+1.6*s));say(s>2.4?'Best. Snack. Ever. 💕':'Yum! Thank you 💕',1700);setTimeout(()=>afterMeal(s),1500)},dur);
+  }
+  // after a meal the panda does something random: kung fu, a food-coma nap, goofing around, or a stroll
+  let napUntil=0;
+  function afterMeal(s){
+    const r=Math.random();
+    if(r<.36)return kungfu(s);
+    if(r<.58)return nap();
+    if(r<.84)return [dance,roll,belly][Math.floor(Math.random()*3)]();
+    mode='wander';target=x<innerWidth/2?maxX()*(.6+Math.random()*.4):maxX()*Math.random()*.4;nextWander=performance.now()+9000;say(['Time for a stroll 🚶','Walking it off 🐾','La la la~ 🎶'][Math.floor(Math.random()*3)],2200);
+  }
+  function nap(){
+    mode='sleep';pd.classList.remove('walking','happy','wave','ready');pd.style.setProperty('--lean','0deg');
+    say('So full… nap time 😴',2200);setTimeout(()=>{if(mode==='sleep')pd.classList.add('sleeping')},900);
+    const len=7000+Math.random()*5000;napUntil=performance.now()+len;
+    setTimeout(()=>{if(mode==='sleep'&&performance.now()>=napUntil-50){mode='busy';pd.classList.remove('sleeping');pd.classList.add('stretch');say('*yaaawn* Good nap! 😊',2000);
+      setTimeout(()=>{pd.classList.remove('stretch');mode='wander';lastAct=performance.now();nextWander=performance.now()+2000},1800)}},len);
+  }
+  function dance(){mode='busy';pd.classList.add('dance','happy');say('Happy dance! 💃',3000);
+    const beat=setInterval(()=>hearts(1),700);setTimeout(()=>{clearInterval(beat);pd.classList.remove('dance','happy');mode='wander';nextWander=performance.now()+2500},3200)}
+  function belly(){mode='busy';pd.classList.add('belly','happy');say('So full… 😌',2600);
+    setTimeout(()=>say('*pat pat* 🥁',1400),1400);setTimeout(()=>{pd.classList.remove('belly','happy');mode='wander';nextWander=performance.now()+2500},3000)}
+  function roll(){const dir=x<innerWidth/2?1:-1;target=Math.max(0,Math.min(maxX(),x+dir*(220+Math.random()*180)));
+    mode='roll';pd.classList.remove('walking','wave');pd.classList.add('rolling');pd.style.setProperty('--rdir',dir);say('Wheee! 😆',2000)}
+
+  // bamboo power: 1–3 random kung fu moves (more after a big stalk)
+  const MOVES=[['kf-kick','Hi-yah! 🥋',1200,.35],['kf-punch','Pow! Pow! 👊',1200,.25],['kf-spin','Spinning kick! 🌀',1300,.5],['kf-flip','Backflip! 🤸',1350,.88],['kf-crane','Crane stance… 🦢',2000,.3],['kf-chop','Wa-taa! ✋',1050,.55]];
+  function spark(){const r=pd.getBoundingClientRect(),sp=document.createElement('span');sp.className='spark';sp.textContent=['💥','✨','⚡'][Math.floor(Math.random()*3)];
+    const side=Math.random()<.5?-1:1;sp.style.left=(r.left+r.width/2+side*r.width*.55-9)+'px';sp.style.top=(r.top+r.height*(.25+Math.random()*.35))+'px';document.body.appendChild(sp);setTimeout(()=>sp.remove(),850)}
+  function kungfu(s){
+    const pool=MOVES.slice().sort(()=>Math.random()-.5), n=Math.min(3,1+Math.floor(Math.random()*(s>2.4?3:2))), seq=pool.slice(0,n);
+    mode='kungfu';pd.classList.remove('wave','walking','happy');pd.style.setProperty('--lean','0deg');pd.classList.add('kungfu');
+    let i=0;
+    (function next(){
+      if(i>=seq.length){pd.classList.remove('kungfu');mode='wander';nextWander=performance.now()+2500;if(Math.random()<.5)say('*bows* 🙇',1200);return}
+      const [cls,txt,ms,hit]=seq[i++];pd.classList.add(cls);say(txt,ms+150);setTimeout(spark,ms*hit);
+      setTimeout(()=>{pd.classList.remove(cls);setTimeout(next,350)},ms);
+    })();
   }
   // move the falling bamboo; the panda catches it if it's underneath when it reaches paw height
   function stepFall(){
@@ -728,7 +913,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     if(!f.missed&&f.top+f.H>=catchY){
       if(Math.abs(bcx-pcx)<pw*.42){ // caught!
         f.b.remove();fall=null;mode='eat';pd.classList.remove('walking');pd.classList.add('ready');
-        emote('jump',600);say(f.s>2.4?'Caught the big one! 🙌':'Got it! 🙌',1000);hearts(2);
+        emote('jump',850);say(f.s>2.4?'Caught the big one! 🙌':'Got it! 🙌',1000);hearts(2);
         setTimeout(()=>eat(f.s),450);return;
       }
       f.missed=true;
@@ -757,11 +942,15 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!seen.has(en.target.id)&&on&&mode!=='sleep'){seen.add(en.target.id);say(lines[en.target.id])}}),{threshold:.3});
   Object.keys(lines).forEach(id=>{const s=document.getElementById(id);if(s)so.observe(s)});
 
-  setTimeout(()=>on&&say('Hi! Click anywhere to feed me bamboo 🌿',3600),1200);
+  setTimeout(()=>on&&say('Hi! Click anywhere to feed me bamboo 🌿',3600),2000);
 
   function loop(t){
     if(on){
       if(fall)stepFall();
+      // keep the speech bubble on screen when the panda is near an edge
+      if(bub.classList.contains('show')){const pr=pd.getBoundingClientRect(),bw=bub.offsetWidth,c=pr.left+pr.width/2;let sh=0;
+        if(c-bw/2<6)sh=6-(c-bw/2);else if(c+bw/2>innerWidth-6)sh=innerWidth-6-(c+bw/2);
+        bub.style.setProperty('--bx',(pr.width/2+sh)+'px');bub.style.setProperty('--ax',Math.max(10,Math.min(bw-10,bw/2-sh))+'px')}
       // eyes follow the bamboo while it's in play, otherwise the cursor
       const r=pd.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height*.44;
       const look=hold?{x:hold.left+hold.W/2,y:hold.top+hold.H/2}:fall?{x:fall.left+fall.W/2,y:fall.top+fall.H/2}:mx>=0?{x:mx,y:my}:null;
@@ -772,11 +961,13 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       if((mode==='wander'||mode==='chase')&&t-lastAct>16000&&!near){mode='sleep';pd.classList.remove('walking','happy','wave','ready');pd.classList.add('sleeping');pd.style.setProperty('--lean','0deg')}
       if(mode==='wander'&&!reduce&&t>nextWander){target=Math.random()*maxX();nextWander=t+5000+Math.random()*6000}
 
-      if(mode==='wander'||mode==='chase'||mode==='run'){
-        const dx=target-x, sp=mode==='wander'?1.1:mode==='run'?6:3.5;
-        if(Math.abs(dx)>2){x+=Math.sign(dx)*Math.min(sp,Math.abs(dx));pd.classList.add('walking');pd.classList.toggle('running',mode!=='wander');pd.classList.remove('ready');pd.style.setProperty('--lean',(Math.sign(dx)*(mode==='wander'?4:9))+'deg')}
+      if(mode==='wander'||mode==='chase'||mode==='run'||mode==='roll'){
+        const dx=target-x, sp=mode==='wander'?1.1:mode==='run'?6:mode==='roll'?2.6:3.5;
+        if(Math.abs(dx)>2&&mode==='roll'){x+=Math.sign(dx)*Math.min(sp,Math.abs(dx))}
+        else if(Math.abs(dx)>2){x+=Math.sign(dx)*Math.min(sp,Math.abs(dx));pd.classList.add('walking');pd.classList.toggle('running',mode!=='wander');pd.classList.remove('ready');pd.style.setProperty('--lean',(Math.sign(dx)*(mode==='wander'?4:9))+'deg')}
         else{pd.classList.remove('walking','running');pd.style.setProperty('--lean','0deg');
           if(mode==='run')pd.classList.add('ready'); // arms up, waiting under the bamboo
+          if(mode==='roll'){pd.classList.remove('rolling');mode='busy';emote('happy',1400);say('Dizzy… 😵‍💫',1500);setTimeout(()=>{mode='wander';nextWander=performance.now()+2500},1500)}
           if(mode==='chase'){const s=bamboo?bamboo.size:1;if(bamboo){bamboo.remove();bamboo=null}eat(s)}}
       }
       pd.style.transform=`translateX(${x}px)`;
