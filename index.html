@@ -91,6 +91,19 @@ h2{font-size:clamp(26px,3.4vw,32px);letter-spacing:-.025em;line-height:1.2;font-
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;transition:border-color .2s,box-shadow .2s,transform .2s}
 .card:hover{border-color:var(--line2);box-shadow:var(--shadow)}
 
+/* dark mode: frosted-glass tiles over the bamboo grove */
+[data-theme=dark] .card,[data-theme=dark] .stats,[data-theme=dark] dialog{
+  background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.008));
+  border-color:rgba(255,255,255,.12);
+  backdrop-filter:blur(6px) saturate(160%);-webkit-backdrop-filter:blur(6px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(255,255,255,.02),0 8px 28px -14px rgba(0,0,0,.55)}
+[data-theme=dark] dialog{background:rgba(24,26,28,.6);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%)}
+[data-theme=dark] .card:hover{border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 12px 36px -12px rgba(0,0,0,.7)}
+[data-theme=dark] .stat{border-color:rgba(255,255,255,.08)}
+[data-theme=dark] .tags span,[data-theme=dark] .icon{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+[data-theme=dark] .chip,[data-theme=dark] .search input,[data-theme=dark] .btn:not(.primary),[data-theme=dark] .iconbtn,[data-theme=dark] .pill{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+[data-theme=dark] .chip.on{background:var(--text)}
+
 /* research */
 .research{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .rcard{padding:22px;display:flex;flex-direction:column}
@@ -239,6 +252,11 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:36px 0 44px}
 .panda.walking .bodyg{animation:bob .34s ease-in-out infinite}
 @keyframes step{50%{transform:translateY(-4px)}}
 @keyframes bob{50%{transform:translateY(-1.5px)}}
+.panda.running .legL{animation-duration:.2s}.panda.running .legR{animation-duration:.2s;animation-delay:.1s}.panda.running .bodyg{animation-duration:.2s}
+.panda.ready .armL{transform:rotate(145deg);transition:transform .15s}
+.panda.ready .armR{transform:rotate(-145deg);transition:transform .15s}
+.panda.ready .head{transform:translateY(-1.5px)}
+.panda.ready .blush{opacity:.8}
 .panda.happy .eyes-open{display:none}.panda.happy .eyes-happy{display:block}.panda.happy .blush{opacity:.8}
 .panda.wave .armR{animation:wave .5s ease-in-out infinite alternate}
 @keyframes wave{from{transform:rotate(-20deg)}to{transform:rotate(-150deg)}}
@@ -673,28 +691,56 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     if(hold.s>1.9&&!hold.cheered){hold.cheered=true;pd.classList.add('happy');say('Bigger! Bigger! 🤩',1600)}
     requestAnimationFrame(growLoop)}
   function cancelHold(){document.body.classList.remove('growing');if(!hold)return;hold.b.remove();hold=null;pd.classList.remove('happy')}
+  let fall=null; // bamboo currently falling through the air
+  const underX=cx=>Math.max(0,Math.min(maxX(),cx-W()/2)); // panda position that puts it right under screen x = cx
   document.addEventListener('pointerdown',e=>{
     if(!on||e.button!==0||e.target.closest('a,button,input,label,dialog,.pcard,#panda'))return;
     wake();
     if(mode==='eat'){say('Still munching! 😋',1200);return}
     if(bamboo){bamboo.remove();bamboo=null}
+    if(fall){fall.b.remove();fall=null}
     cancelHold();
     const b=document.createElement('span');b.className='bamboo holding';document.body.appendChild(b);
     hold={b,x:e.clientX,y:e.clientY,t0:performance.now(),s:1,cheered:false};placeHold();setTimeout(()=>{if(hold&&hold.b===b)document.body.classList.add('growing')},200);requestAnimationFrame(growLoop);
+    // run to stand right under the cursor, ready to catch
+    mode='run';target=underX(e.clientX);pd.classList.remove('wave','sleeping');
   });
-  addEventListener('pointermove',e=>{if(hold&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>10)cancelHold()},{passive:true});
-  addEventListener('pointercancel',cancelHold);
+  addEventListener('pointermove',e=>{if(hold&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>10){cancelHold();if(mode==='run'){mode='wander';pd.classList.remove('ready')}}},{passive:true});
+  addEventListener('pointercancel',()=>{cancelHold();if(mode==='run'&&!fall){mode='wander';pd.classList.remove('ready')}});
   addEventListener('pointerup',()=>{
     document.body.classList.remove('growing');
-    if(!hold)return;const h=hold;hold=null;const b=h.b;
-    b.classList.remove('holding');pd.classList.remove('happy');
-    const end=`translate(${h.left}px,${innerHeight-h.H-2}px)`;b.style.setProperty('--end',end);
-    const fall=.5+.08*h.s;b.style.transition=`transform ${fall}s cubic-bezier(.5,0,.75,0)`;
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transform=end}));
-    setTimeout(()=>b.classList.add('landed'),fall*1000);
-    bamboo=b;bamboo.size=h.s;mode='chase';target=Math.max(0,Math.min(maxX(),h.left+h.W/2-W()/2));
+    if(!hold)return;const h=hold;hold=null;
+    h.b.classList.remove('holding');pd.classList.remove('happy');
+    fall={b:h.b,left:h.left,top:h.top,W:h.W,H:h.H,s:h.s,vy:0,missed:false};
+    mode='run';target=underX(h.left+h.W/2);
     if(h.s>2.4)say('WOW, a giant bamboo! 🤩',1800);else if(Math.random()<.5)say('Ooh, bamboo! 🤤',1400);
   });
+
+  function eat(s){
+    mode='eat';pd.classList.remove('ready','walking');pd.style.setProperty('--lean','0deg');
+    pd.style.setProperty('--hs',(.8+.3*s).toFixed(2));pd.classList.add('eating');const dur=1400+800*s;say(s>2.4?'Nom nom nom nom… 😋':'Nom nom bamboo 😋',dur-200);
+    setTimeout(()=>{pd.classList.remove('eating');mode='wander';nextWander=performance.now()+3000;emote('happy',1200);hearts(Math.round(1+1.6*s));say(s>2.4?'Best. Snack. Ever. 💕':'Yum! Thank you 💕',1800)},dur);
+  }
+  // move the falling bamboo; the panda catches it if it's underneath when it reaches paw height
+  function stepFall(){
+    const f=fall;f.vy=Math.min(f.vy+.55,16);f.top+=f.vy;
+    const pw=W(), pandaTop=innerHeight-pw, catchY=pandaTop+pw*.32, bcx=f.left+f.W/2, pcx=x+pw/2;
+    if(!f.missed&&f.top+f.H>=catchY){
+      if(Math.abs(bcx-pcx)<pw*.42){ // caught!
+        f.b.remove();fall=null;mode='eat';pd.classList.remove('walking');pd.classList.add('ready');
+        emote('jump',600);say(f.s>2.4?'Caught the big one! 🙌':'Got it! 🙌',1000);hearts(2);
+        setTimeout(()=>eat(f.s),450);return;
+      }
+      f.missed=true;
+    }
+    const ground=innerHeight-f.H-2;
+    if(f.top>=ground){ // missed it: it lands on the grass, panda walks over and eats it there
+      f.top=ground;const end=`translate(${f.left}px,${ground}px)`;f.b.style.transform=end;f.b.style.setProperty('--end',end);f.b.classList.add('landed');
+      bamboo=f.b;bamboo.size=f.s;fall=null;mode='chase';target=underX(bcx);pd.classList.remove('ready');
+      if(Math.random()<.6)say('Oops, missed! 😅',1200);return;
+    }
+    f.b.style.transform=`translate(${f.left}px,${f.top}px)`;
+  }
 
   addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;wake()},{passive:true});
   addEventListener('scroll',()=>wake(),{passive:true});
@@ -715,22 +761,23 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
   function loop(t){
     if(on){
-      // eyes follow the cursor
+      if(fall)stepFall();
+      // eyes follow the bamboo while it's in play, otherwise the cursor
       const r=pd.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height*.44;
-      if(mx>=0){const a=Math.atan2(my-cy,mx-cx), d=Math.min(1,Math.hypot(mx-cx,my-cy)/120);pupil.setAttribute('transform',`translate(${(Math.cos(a)*1.6*d).toFixed(2)} ${(Math.sin(a)*1.6*d).toFixed(2)})`)}
+      const look=hold?{x:hold.left+hold.W/2,y:hold.top+hold.H/2}:fall?{x:fall.left+fall.W/2,y:fall.top+fall.H/2}:mx>=0?{x:mx,y:my}:null;
+      if(look){const a=Math.atan2(look.y-cy,look.x-cx), d=Math.min(1,Math.hypot(look.x-cx,look.y-cy)/120);pupil.setAttribute('transform',`translate(${(Math.cos(a)*1.6*d).toFixed(2)} ${(Math.sin(a)*1.6*d).toFixed(2)})`)}
       const near=mx>=0&&Math.hypot(mx-cx,my-cy)<130;
       pd.classList.toggle('wave',near&&mode==='wander'&&!pd.classList.contains('walking'));
 
-      if(mode!=='sleep'&&mode!=='eat'&&t-lastAct>16000&&!near){mode='sleep';pd.classList.remove('walking','happy','wave');pd.classList.add('sleeping');pd.style.setProperty('--lean','0deg')}
+      if((mode==='wander'||mode==='chase')&&t-lastAct>16000&&!near){mode='sleep';pd.classList.remove('walking','happy','wave','ready');pd.classList.add('sleeping');pd.style.setProperty('--lean','0deg')}
       if(mode==='wander'&&!reduce&&t>nextWander){target=Math.random()*maxX();nextWander=t+5000+Math.random()*6000}
 
-      if(mode==='wander'||mode==='chase'){
-        const dx=target-x, sp=mode==='chase'?3.2:1.1;
-        if(Math.abs(dx)>2){x+=Math.sign(dx)*Math.min(sp,Math.abs(dx));pd.classList.add('walking');pd.style.setProperty('--lean',(Math.sign(dx)*(mode==='chase'?7:4))+'deg')}
-        else{pd.classList.remove('walking');pd.style.setProperty('--lean','0deg');
-          if(mode==='chase'){mode='eat';const s=bamboo?bamboo.size:1;if(bamboo){bamboo.remove();bamboo=null}
-            pd.style.setProperty('--hs',(.8+.3*s).toFixed(2));pd.classList.add('eating');const dur=1400+800*s;say(s>2.4?'Nom nom nom nom… 😋':'Nom nom bamboo 😋',dur-200);
-            setTimeout(()=>{pd.classList.remove('eating');mode='wander';nextWander=performance.now()+3000;emote('happy',1200);hearts(Math.round(1+1.6*s));say(s>2.4?'Best. Snack. Ever. 💕':'Yum! Thank you 💕',1800)},dur)}}
+      if(mode==='wander'||mode==='chase'||mode==='run'){
+        const dx=target-x, sp=mode==='wander'?1.1:mode==='run'?6:3.5;
+        if(Math.abs(dx)>2){x+=Math.sign(dx)*Math.min(sp,Math.abs(dx));pd.classList.add('walking');pd.classList.toggle('running',mode!=='wander');pd.classList.remove('ready');pd.style.setProperty('--lean',(Math.sign(dx)*(mode==='wander'?4:9))+'deg')}
+        else{pd.classList.remove('walking','running');pd.style.setProperty('--lean','0deg');
+          if(mode==='run')pd.classList.add('ready'); // arms up, waiting under the bamboo
+          if(mode==='chase'){const s=bamboo?bamboo.size:1;if(bamboo){bamboo.remove();bamboo=null}eat(s)}}
       }
       pd.style.transform=`translateX(${x}px)`;
     }
